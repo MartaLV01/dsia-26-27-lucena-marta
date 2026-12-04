@@ -1,0 +1,243 @@
+"""
+Aplicación principal de la API de recomendaciones.
+"""
+
+import pandas as pd
+
+from contextlib import asynccontextmanager
+from fastapi import FastAPI, HTTPException
+
+# 404 cuando no encontramos el libro o la etiqueta
+# 422 cuando los datos incumplen las restricciones del esquema, como un book_id negativo
+
+from book_recommender.model_training import load_model
+from api.schemas import (
+    BooksResponse,
+    TagsRequest,
+    BookRequest,
+    CombinedRequest,
+    BookRecommendation,
+)
+
+
+# Modelo disponible para los endpoints.
+#model = None
+
+
+#asynccontextmanager es una herramienta de Python que nos permite definir una operación que tiene:
+#1. Una fase de inicio
+#2. Una fase durante la cual la aplicación está funcionando
+#3. Una fase de cierre
+#En nuestro caso:
+#- Inicio: cargar el modelo
+#- Funcionamiento: atender las peticiones
+#- Cierre: liberar la referencia al modelo
+
+
+# FastAPI dispone de un mecanismo llamado lifespan precisamente 
+# para gestionar recursos que necesitamos durante toda la vida del servidor
+# Es decri, controla su ciclo de vida
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    """
+    Carga el modelo al iniciar la API.
+    Gestiona el inicio y cierre de la app
+    """
+    #global model 
+    # mantiene el recomendador disponible para todos los endpoints
+    # mejor usar app.state.model que una variable global
+    # ya que asi podemos acceder a el desde el estado de la app
+    # con una variable global no s epueden tener varias instancias de FastAPI
+    # si usamos la de app.state se podria escalar y tener varias instancias cada
+    # una de ellas tendria un modelo independiente
+    # con global todas tendrian el mismo modelo
+
+    # Inicio: cargamos el modelo una sola vez
+    app.state.model = load_model() # carga el modelo completo
+
+    yield
+    # yield separa el antes y el despues de la aplicacion
+    # Es decir lo que esta antes de yield se ejecuta primero al iniciar la app
+    # lo que esta despues se ejecuta al cerrar la app
+    # Con @asynccontextmanager se le indica a Python que esta función asíncrona 
+    # debe comportarse como un gestor de contexto, 
+    # utilizando yield para separar la fase de inicio de la de cierre.
+
+    # Cierre: liberamos la referencia al modelo
+    app.state.model = None
+
+# crea la aplicación y configura su documentación.
+app = FastAPI(
+    title="Book Recommender API",
+    description="API para recomendar libros mediante TF-IDF y similitud coseno",
+    version="1.0.0",
+    lifespan=lifespan,
+)
+
+def format_recommendations(recommendations: pd.DataFrame) -> list[dict]:
+    """Convierte las recomendaciones al formato de respuesta de la API."""
+
+    # el recomendador devuelve un DF de pandas por ello lo pasamos
+    # a diccionario para que se pueda traducir a JSON
+    records = recommendations.to_dict(orient="records")
+
+    tag_columns = ["tag_1", "tag_2", "tag_3", "tag_4", "tag_5"]
+
+    # recorro las tags de cada libro recomendado y las paso 
+    # a una sola lista
+    for book in records:
+        book["tags"] = [
+            str(book[column])
+            for column in tag_columns
+            if pd.notna(book.get(column))
+            and str(book[column]).strip()
+        ]
+
+        # Eliminamos las columnas originales
+        for column in tag_columns:
+            book.pop(column, None)
+
+        book.pop("content", None)
+
+    return records
+
+
+# informa de que nuestra API está funcionando.
+@app.get("/")
+def home():
+    return {
+        "message": "Book Recommender API funcionando correctamente",
+        "status": "ok",
+    }
+
+# está destinado a comprobar el estado operativo del servicio
+@app.get("/health")
+def health():
+    model = app.state.model
+
+    return {
+        "status": "ok" if model is not None else "unavailable",
+        "model_loaded": model is not None,
+    }
+
+@app.get("/books", response_model=BooksResponse)
+def get_books():
+    """Devuelve los identificadores y títulos de todos los libros"""
+
+    model = app.state.model
+
+    books = (
+        model.books_[["book_id", "title"]] # accede al cataogo completo
+        .sort_values("title") # se ordenan en orden alfabetico para facilitar su busqueda
+    )
+
+    return {
+        "total": len(books),
+        "books": [
+            {
+                "book_id": int(row.book_id),
+                "title": str(row.title),
+            }
+            for row in books.itertuples(index=False)
+        ],
+    }
+
+# definicion npoint
+# Las recomendaciones (response_model) deben cumplir el esquema de BookRecommendation
+@app.post("/recommend/tags", response_model=list[BookRecommendation])
+def recommend_by_tags(request: TagsRequest):
+    # la entrada tambien se valida (TagsRequest)
+    """Genera recomendaciones a partir de una o varias etiquetas"""
+
+    # accedemos al modelo cargado al iniciar la API
+    model = app.state.model 
+
+    # Comprobamos que todas las etiquetas existen en el vocabulario
+    # model.vectorizer_.vocabulary_ --> cuyas claves son las 
+    # etiquetas conocidas por el modelo
+    # devuelve true si existe y false si no
+    unknown_tags = [
+        tag for tag in request.tags
+        if tag not in model.vectorizer.vocabulary_
+    ]
+
+    if unknown_tags:
+        raise HTTPException(
+            status_code=404,
+            detail=f"No se encuentran estas etiquetas: {unknown_tags}",
+        )
+
+    # hacemos la recomendacion
+    recommendations = model.recommend(
+        tags=request.tags,
+        n_recommendations=request.n_recommendations,
+    )
+
+    return format_recommendations(recommendations)
+
+
+# definicion npoint
+# Las recomendaciones (response_model) deben cumplir el esquema de BookRecommendation
+@app.post("/recommend/book", response_model=list[BookRecommendation])
+def recommend_by_book(request: BookRequest):
+    # la entrada tambien se valida (BookRequest)
+    """Genera recomendaciones a partir de un libro"""
+
+    # accedemos al modelo cargado al iniciar la API
+    model = app.state.model 
+
+    # Comprobamos que el libro existe en el catálogo
+    if request.book_id not in model.books_["book_id"].values:
+        raise HTTPException(
+            status_code=404, # el recurso que se está buscando no existe
+            detail=f"No existe ningún libro con el identificador {request.book_id}",
+        )
+
+    # hacemos la recomendacion
+    recommendations = model.recommend(
+        book_ids = [request.book_id], 
+        # usamos un array porque aunque solo hay un libro de entrada
+        # en el recomendador se admiten varios y esta como una lista
+        n_recommendations=request.n_recommendations,
+    )
+
+    return format_recommendations(recommendations)
+
+# definicion npoint
+# Las recomendaciones (response_model) deben cumplir el esquema de BookRecommendation
+@app.post("/recommend/combined", response_model=list[BookRecommendation])
+def recommend_combined(request: CombinedRequest):
+    # la entrada tambien se valida (CombinedRequest)
+    """Genera recomendaciones a partir de un libro y varias etiquetas."""
+
+    model = app.state.model
+
+    # Comprobamos que el libro existe en el catálogo
+    if request.book_id not in model.books_["book_id"].values:
+        raise HTTPException(
+            status_code=404, # el recurso que se está buscando no existe
+            detail=f"No existe ningún libro con el identificador {request.book_id}",
+        )
+
+    # Comprobamos que todas las etiquetas existen en el vocabulario
+    # model.vectorizer_.vocabulary_ --> cuyas claves son las 
+    # etiquetas conocidas por el modelo
+    # devuelve true si existe y false si no
+    unknown_tags = [
+        tag for tag in request.tags
+        if tag not in model.vectorizer.vocabulary_
+    ]
+
+    if unknown_tags:
+        raise HTTPException(
+            status_code=404,
+            detail=f"No se encuentran estas etiquetas: {unknown_tags}",
+        )
+
+    recommendations = model.recommend(
+        book_ids=[request.book_id],
+        tags=request.tags,
+        n_recommendations=request.n_recommendations,
+    )
+
+    return format_recommendations(recommendations)
