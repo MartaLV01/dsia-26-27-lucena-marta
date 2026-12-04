@@ -47,3 +47,20 @@ proyecto_ii/artifacts/*
 
 # Log antiguo con rutas absolutas
 proyecto_ii/logs/pipeline.log
+
+
+# Proyecto III - datos originales
+proyecto_iii/data/raw/*
+!proyecto_iii/data/raw/README.md
+
+# Proyecto III - datos procesados
+proyecto_iii/data/processed/*
+!proyecto_iii/data/processed/README.md
+!proyecto_iii/data/processed/evaluation_results_*.json
+
+# Proyecto III - modelos y archivos generados
+proyecto_iii/artifacts/*
+!proyecto_iii/artifacts/README.md
+
+# Proyecto III - log antiguo con rutas absolutas
+proyecto_iii/logs/pipeline.log
