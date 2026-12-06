@@ -164,3 +164,35 @@ class RecommenderMetrics:
 
         return len(recommended_ids) / catalog_size
 
+    def hit_rate_at_k(
+        self,
+        recommendations: pd.DataFrame,
+        relevant_book_ids: list[int] | set[int],
+        k: int = 5,
+    ) -> float:
+        """
+        Comprueba si aparece al menos un libro relevante
+        entre las primeras k recomendaciones.
+
+        Devuelve:
+            1.0 si hay al menos un acierto.
+            0.0 si no hay ningún acierto.
+        """
+        if k < 1:
+            raise ValueError("K debe ser mayor que cero")
+
+        if "book_id" not in recommendations.columns:
+            raise ValueError(
+                "Las recomendaciones deben incluir la columna 'book_id'"
+            )
+
+        if not relevant_book_ids:
+            return 0.0
+
+        recommended_ids = set(
+            recommendations.head(k)["book_id"].dropna()
+        )
+
+        relevant_ids = set(relevant_book_ids)
+
+        return float(bool(recommended_ids.intersection(relevant_ids)))

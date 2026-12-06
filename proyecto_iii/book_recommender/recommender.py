@@ -117,7 +117,12 @@ class BookRecommender:
             raise ValueError("El número de recomendaciones debe ser positivo")
 
         book_ids = book_ids or []
-        tags = [tag.strip() for tag in (tags or []) if tag.strip()]
+        #tags = [tag.strip() for tag in (tags or []) if tag.strip()]
+        tags = list(dict.fromkeys(
+            tag.strip().lower()
+            for tag in (tags or [])
+            if tag.strip()
+        ))
 
         if not book_ids and not tags:
             raise ValueError(
@@ -173,23 +178,77 @@ class BookRecommender:
             n_neighbors=len(self.books_),
         )
 
+        #liked_ids = set(book_ids)
+        #recommendations = []
+
+        #for distance, position in zip(distances[0], indices[0]):
+        #    book = self.books_.iloc[position]
+        #    book_id = book["book_id"]
+        #
+        #    # No recomendamos libros que el usuario ya ha seleccionado.
+        #    if book_id in liked_ids:
+        #        continue
+        #
+        #    recommendations.append(book.to_dict() | {
+        #        "similarity": float(1 - distance)
+        #    })
+        #
+        #    if len(recommendations) == n_recommendations:
+        #        break
+
         liked_ids = set(book_ids)
-        recommendations = []
+        requested_tags = set(tags)
+
+        # Identificamos las columnas que contienen las etiquetas.
+        tag_columns = [
+            column for column in self.books_.columns
+            if column.startswith("tag_")
+        ]
+
+        # Agrupamos las recomendaciones según sus coincidencias.
+        recommendations_by_matches = {}
 
         for distance, position in zip(distances[0], indices[0]):
             book = self.books_.iloc[position]
             book_id = book["book_id"]
 
-            # No recomendamos libros que el usuario ya ha seleccionado.
+            # Excluimos los libros seleccionados.
             if book_id in liked_ids:
                 continue
 
-            recommendations.append(book.to_dict() | {
-                "similarity": float(1 - distance)
-            })
+            # Obtenemos las etiquetas del libro.
+            book_tags = set()
 
-            if len(recommendations) == n_recommendations:
+            for column in tag_columns:
+                value = book[column]
+
+                if pd.notna(value) and str(value).strip():
+                    book_tags.add(str(value).strip().lower())
+
+            # Contamos las etiquetas coincidentes.
+            matching_count = len(requested_tags.intersection(book_tags))
+
+            recommendation = book.to_dict() | {
+                "similarity": float(1 - distance)
+            }
+
+            recommendations_by_matches.setdefault(
+                matching_count, []
+            ).append(recommendation)
+
+        # Priorizamos los libros con más coincidencias.
+        recommendations = []
+
+        for matching_count in sorted(recommendations_by_matches, reverse=True):
+            recommendations.extend(
+                recommendations_by_matches[matching_count]
+            )
+
+            if len(recommendations) >= n_recommendations:
                 break
+
+        recommendations = recommendations[:n_recommendations]
+
 
         result = pd.DataFrame(recommendations)
 

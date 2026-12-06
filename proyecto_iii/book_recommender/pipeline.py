@@ -33,6 +33,8 @@ logger = logging.getLogger(__name__)
 N_QUERIES = 20
 N_RECOMMENDATIONS = 5
 RANDOM_STATE = 42
+N_USERS = 100
+K = 5
 
 def _save_evaluation_results(
     evaluation_results: dict,
@@ -172,6 +174,9 @@ def run_pipeline(
         n_queries=N_QUERIES,
         n_recommendations=N_RECOMMENDATIONS,
         random_state=RANDOM_STATE,
+        ratings=datasets["ratings"],
+        n_users=N_USERS,
+        #k=K,
     )
 
     # Guardar resultados
@@ -181,7 +186,9 @@ def run_pipeline(
     )
 
     # Registrar resultados en los logs
-    for query_type, results in evaluation_results.items():
+    #for query_type, results in evaluation_results.items():
+    # Registrar resultados de evaluación general en los logs
+    for query_type, results in evaluation_results["general_evaluation"].items():
         logger.info(
             "Evaluación (%s): "
             "solicitadas=%s, completadas=%s, fallidas=%s, "
@@ -197,12 +204,34 @@ def run_pipeline(
 
         for error in results["errors"]:
             logger.warning(
-                "Error en evaluación: tipo=%s, consulta=%s, mensaje=%s",
+                "Error en evaluación general: tipo=%s, consulta=%s, mensaje=%s",
                 query_type,
                 error["query_number"],
                 error["message"],
             )
 
+    # Registrar resultados de evaluación offline en los logs
+    offline_results = evaluation_results["offline_evaluation"]
+
+    if offline_results is not None:
+        for query_type, results in offline_results.items():
+            logger.info(
+                "Evaluación offline (%s): "
+                "solicitadas=%s, completadas=%s, fallidas=%s, hit_rate@k=%s",
+                query_type,
+                results["queries_requested"],
+                results["queries_succeeded"],
+                results["queries_failed"],
+                results["hit_rate_at_k"],
+            )
+
+            for error in results["errors"]:
+                logger.warning(
+                    "Error en evaluación offline: tipo=%s, consulta=%s, mensaje=%s",
+                    query_type,
+                    error["query_number"],
+                    error["message"],
+                )
 
     elapsed_time = perf_counter() - start_time
 
