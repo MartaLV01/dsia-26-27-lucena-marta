@@ -1,0 +1,57 @@
+{
+    "general_evaluation": {
+        "book_queries": {
+            "queries_requested": 20,
+            "queries_succeeded": 20,
+            "queries_failed": 0,
+            "average_similarity": 0.9715592854017341,
+            "intra_list_diversity": 0.025969910573160993,
+            "catalog_coverage": 0.01,
+            "errors": []
+        },
+        "tag_queries": {
+            "queries_requested": 20,
+            "queries_succeeded": 20,
+            "queries_failed": 0,
+            "average_similarity": 0.7293715876998832,
+            "intra_list_diversity": 0.16691561351086603,
+            "catalog_coverage": 0.01,
+            "errors": []
+        },
+        "combined_queries": {
+            "queries_requested": 20,
+            "queries_succeeded": 20,
+            "queries_failed": 0,
+            "average_similarity": 0.6572745618686533,
+            "intra_list_diversity": 0.20758450126040665,
+            "catalog_coverage": 0.01,
+            "errors": []
+        }
+    },
+    "offline_evaluation": {
+        "book_queries": {
+            "k": 5,
+            "queries_requested": 100,
+            "queries_succeeded": 100,
+            "queries_failed": 0,
+            "hit_rate_at_k": 0.35,
+            "errors": []
+        },
+        "tag_queries": {
+            "k": 5,
+            "queries_requested": 100,
+            "queries_succeeded": 100,
+            "queries_failed": 0,
+            "hit_rate_at_k": 0.06,
+            "errors": []
+        },
+        "combined_queries": {
+            "k": 5,
+            "queries_requested": 100,
+            "queries_succeeded": 100,
+            "queries_failed": 0,
+            "hit_rate_at_k": 0.17,
+            "errors": []
+        }
+    }
+}
