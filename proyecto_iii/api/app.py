@@ -142,6 +142,28 @@ def get_books():
         ],
     }
 
+
+@app.get("/tags")
+def get_tags():
+    """Devuelve todas las etiquetas disponibles en el catálogo."""
+
+    model = app.state.model
+
+    tag_columns = ["tag_1", "tag_2", "tag_3", "tag_4", "tag_5"]
+
+    available_tags = sorted({
+        str(tag).strip().lower()
+        for column in tag_columns
+        for tag in model.books_[column].dropna().unique()
+        if str(tag).strip()
+    })
+
+    return {
+        "total": len(available_tags),
+        "tags": available_tags,
+    }
+
+
 # definicion npoint
 # Las recomendaciones (response_model) deben cumplir el esquema de BookRecommendation
 @app.post("/recommend/tags", response_model=list[BookRecommendation])
@@ -156,9 +178,21 @@ def recommend_by_tags(request: TagsRequest):
     # model.vectorizer_.vocabulary_ --> cuyas claves son las 
     # etiquetas conocidas por el modelo
     # devuelve true si existe y false si no
+    #unknown_tags = [
+    #    tag for tag in request.tags
+    #    if tag not in model.vectorizer.vocabulary_
+    #]
+    tag_columns = ["tag_1", "tag_2", "tag_3", "tag_4", "tag_5"]
+
+    available_tags = {
+        str(tag).lower()
+        for column in tag_columns
+        for tag in model.books_[column].dropna().unique()
+    }
+
     unknown_tags = [
         tag for tag in request.tags
-        if tag not in model.vectorizer.vocabulary_
+        if tag.lower() not in available_tags
     ]
 
     if unknown_tags:
@@ -223,9 +257,21 @@ def recommend_combined(request: CombinedRequest):
     # model.vectorizer_.vocabulary_ --> cuyas claves son las 
     # etiquetas conocidas por el modelo
     # devuelve true si existe y false si no
+    #unknown_tags = [
+    #    tag for tag in request.tags
+    #    if tag not in model.vectorizer.vocabulary_
+    #]
+    tag_columns = ["tag_1", "tag_2", "tag_3", "tag_4", "tag_5"]
+
+    available_tags = {
+        str(tag).lower()
+        for column in tag_columns
+        for tag in model.books_[column].dropna().unique()
+    }
+
     unknown_tags = [
         tag for tag in request.tags
-        if tag not in model.vectorizer.vocabulary_
+        if tag.lower() not in available_tags
     ]
 
     if unknown_tags:
