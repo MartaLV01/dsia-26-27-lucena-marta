@@ -57,10 +57,12 @@ proyecto_iii/data/raw/*
 proyecto_iii/data/processed/*
 !proyecto_iii/data/processed/README.md
 !proyecto_iii/data/processed/evaluation_results_*.json
+!proyecto_iii/data/processed/books_master.csv
 
 # Proyecto III - modelos y archivos generados
 proyecto_iii/artifacts/*
 !proyecto_iii/artifacts/README.md
+!proyecto_iii/artifacts/book_recommender.joblib
 
 # Proyecto III - log antiguo con rutas absolutas
 proyecto_iii/logs/pipeline.log
