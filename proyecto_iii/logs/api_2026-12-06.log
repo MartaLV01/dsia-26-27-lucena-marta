@@ -332,3 +332,607 @@
 2026-12-06 13:44:34 | INFO | book_recommender.model_training | Modelo cargado correctamente.
 2026-12-06 13:44:34 | INFO | api.app | Modelo cargado correctamente: 10000 libros
 2026-12-06 13:44:34 | INFO | api.app | Book Recommender API detenida
+2026-12-06 16:38:01 | INFO | api.app | Iniciando Book Recommender API
+2026-12-06 16:38:01 | INFO | book_recommender.model_training | Cargando modelo: path=C:\Users\marta\dsia-26-27-lucena-marta\proyecto_iii\artifacts\book_recommender.joblib
+2026-12-06 16:38:01 | INFO | book_recommender.model_training | Modelo cargado correctamente.
+2026-12-06 16:38:01 | INFO | api.app | Modelo cargado correctamente: 10000 libros
+2026-12-06 16:38:19 | INFO | api.app | Book Recommender API detenida
+2026-12-06 16:38:21 | INFO | api.app | Iniciando Book Recommender API
+2026-12-06 16:38:21 | INFO | book_recommender.model_training | Cargando modelo: path=C:\Users\marta\dsia-26-27-lucena-marta\proyecto_iii\artifacts\book_recommender.joblib
+2026-12-06 16:38:21 | INFO | book_recommender.model_training | Modelo cargado correctamente.
+2026-12-06 16:38:21 | INFO | api.app | Modelo cargado correctamente: 10000 libros
+2026-12-06 16:38:49 | INFO | api.app | Solicitud de recomendaciones por libro: book_id=3998
+2026-12-06 16:38:54 | INFO | api.app | Solicitud de recomendaciones por libro: book_id=1292
+2026-12-06 16:38:55 | INFO | book_recommender.recommender | Recomendaciones generadas: requested=5, returned=5
+2026-12-06 16:38:55 | INFO | api.app | Recomendaciones por libro generadas correctamente: 5 resultados
+2026-12-06 16:38:59 | INFO | book_recommender.recommender | Recomendaciones generadas: requested=5, returned=5
+2026-12-06 16:38:59 | INFO | api.app | Recomendaciones por libro generadas correctamente: 5 resultados
+2026-12-06 16:41:06 | INFO | api.app | Book Recommender API detenida
+2026-12-06 16:43:45 | INFO | api.app | Iniciando Book Recommender API
+2026-12-06 16:43:45 | INFO | api.app | Modelo cargado correctamente: 3 libros
+2026-12-06 16:43:45 | INFO | httpx | HTTP Request: GET http://testserver/ "HTTP/1.1 200 OK"
+2026-12-06 16:43:45 | INFO | api.app | Book Recommender API detenida
+2026-12-06 16:43:45 | INFO | api.app | Iniciando Book Recommender API
+2026-12-06 16:43:45 | INFO | api.app | Modelo cargado correctamente: 3 libros
+2026-12-06 16:43:45 | INFO | httpx | HTTP Request: GET http://testserver/health "HTTP/1.1 200 OK"
+2026-12-06 16:43:45 | INFO | api.app | Book Recommender API detenida
+2026-12-06 16:43:45 | INFO | api.app | Iniciando Book Recommender API
+2026-12-06 16:43:45 | INFO | api.app | Modelo cargado correctamente: 3 libros
+2026-12-06 16:43:45 | INFO | httpx | HTTP Request: GET http://testserver/books "HTTP/1.1 200 OK"
+2026-12-06 16:43:45 | INFO | api.app | Book Recommender API detenida
+2026-12-06 16:43:45 | INFO | api.app | Iniciando Book Recommender API
+2026-12-06 16:43:45 | INFO | api.app | Modelo cargado correctamente: 3 libros
+2026-12-06 16:43:45 | INFO | api.app | Solicitud de recomendaciones por etiquetas: ['fantasy']
+2026-12-06 16:43:45 | INFO | api.app | Recomendaciones por etiquetas generadas correctamente: 2 resultados
+2026-12-06 16:43:45 | INFO | httpx | HTTP Request: POST http://testserver/recommend/tags "HTTP/1.1 200 OK"
+2026-12-06 16:43:45 | INFO | api.app | Book Recommender API detenida
+2026-12-06 16:43:46 | INFO | book_recommender.pipeline | Iniciando pipeline: data_dir=C:\Users\marta\AppData\Local\Temp\pytest-of-marta\pytest-113\test_pipeline_integration0\raw, output_path=C:\Users\marta\AppData\Local\Temp\pytest-of-marta\pytest-113\test_pipeline_integration0\processed\books_master.csv
+2026-12-06 16:43:46 | INFO | book_recommender.pipeline | Etapa 1/7: carga de datos
+2026-12-06 16:43:46 | INFO | book_recommender.loader | Iniciando carga de datos desde C:\Users\marta\AppData\Local\Temp\pytest-of-marta\pytest-113\test_pipeline_integration0\raw
+2026-12-06 16:43:46 | INFO | book_recommender.loader | Archivo cargado: name=books, rows=2
+2026-12-06 16:43:46 | INFO | book_recommender.loader | Archivo cargado: name=ratings, rows=3
+2026-12-06 16:43:46 | INFO | book_recommender.loader | Archivo cargado: name=book_tags, rows=3
+2026-12-06 16:43:46 | INFO | book_recommender.loader | Archivo cargado: name=tags, rows=2
+2026-12-06 16:43:46 | INFO | book_recommender.loader | Archivo cargado: name=to_read, rows=2
+2026-12-06 16:43:46 | INFO | book_recommender.loader | Carga completada: files=5
+2026-12-06 16:43:46 | INFO | book_recommender.pipeline | Etapa 2/7: validación de datos
+2026-12-06 16:43:46 | INFO | book_recommender.validator | Iniciando validación de datasets: datasets=5
+2026-12-06 16:43:46 | INFO | book_recommender.validator | Dataset validado: name=books, valid=2, invalid=0
+2026-12-06 16:43:46 | INFO | book_recommender.validator | Dataset validado: name=ratings, valid=3, invalid=0
+2026-12-06 16:43:46 | INFO | book_recommender.validator | Dataset validado: name=book_tags, valid=3, invalid=0
+2026-12-06 16:43:46 | INFO | book_recommender.validator | Dataset validado: name=tags, valid=2, invalid=0
+2026-12-06 16:43:46 | INFO | book_recommender.validator | Dataset validado: name=to_read, valid=2, invalid=0
+2026-12-06 16:43:46 | INFO | book_recommender.validator | Validación completada correctamente: datasets=5
+2026-12-06 16:43:46 | INFO | book_recommender.pipeline | Etapa 3/7: construcción del dataset maestro
+2026-12-06 16:43:46 | INFO | book_recommender.dataset_builder | Iniciando construcción del dataset maestro
+2026-12-06 16:43:46 | INFO | book_recommender.dataset_builder | Datos de entrada: books=2, book_tags=3, tags=2
+2026-12-06 16:43:46 | INFO | book_recommender.tag_filter | Iniciando análisis de etiquetas: tags=2
+2026-12-06 16:43:46 | INFO | book_recommender.tag_filter | Análisis terminado: thematic=2, non_thematic=0, uncertain=0
+2026-12-06 16:43:46 | INFO | book_recommender.dataset_builder | Dataset maestro construido: books=2, columns=15, books_with_tags=2
+2026-12-06 16:43:46 | INFO | book_recommender.pipeline | Etapa 4/7: guardado del dataset maestro
+2026-12-06 16:43:46 | INFO | book_recommender.dataset_builder | Iniciando guardado del dataset maestro: path=C:\Users\marta\AppData\Local\Temp\pytest-of-marta\pytest-113\test_pipeline_integration0\processed\books_master.csv, rows=2
+2026-12-06 16:43:46 | INFO | book_recommender.dataset_builder | Dataset maestro guardado correctamente: path=C:\Users\marta\AppData\Local\Temp\pytest-of-marta\pytest-113\test_pipeline_integration0\processed\books_master.csv, rows=2
+2026-12-06 16:43:46 | INFO | book_recommender.pipeline | Etapa 5/7: cálculo de métricas
+2026-12-06 16:43:46 | INFO | book_recommender.pipeline | Métricas calculadas: total_books=2, average_rating=4.0000, most_rated_book=Libro Uno
+2026-12-06 16:43:46 | INFO | book_recommender.pipeline | Etapa 6/7: entrenamiento del recomendador
+2026-12-06 16:43:46 | INFO | book_recommender.model_training | Iniciando entrenamiento del modelo.
+2026-12-06 16:43:46 | INFO | book_recommender.features | Preparando características textuales: books=2
+2026-12-06 16:43:46 | INFO | book_recommender.features | Características textuales preparadas: books=2
+2026-12-06 16:43:46 | INFO | book_recommender.recommender | Entrenando recomendador: books=2
+2026-12-06 16:43:46 | INFO | book_recommender.recommender | Recomendador entrenado: books=2, features=2
+2026-12-06 16:43:46 | INFO | book_recommender.model_training | Modelo guardado correctamente: path=C:\Users\marta\AppData\Local\Temp\pytest-of-marta\pytest-113\test_pipeline_integration0\artifacts\test_book_recommender.joblib
+2026-12-06 16:43:46 | INFO | book_recommender.pipeline | Etapa 7/7: evaluación del recomendador
+2026-12-06 16:43:46 | INFO | book_recommender.recommender | Recomendaciones generadas: requested=5, returned=1
+2026-12-06 16:43:46 | INFO | book_recommender.recommender | Recomendaciones generadas: requested=5, returned=2
+2026-12-06 16:43:46 | INFO | book_recommender.recommender | Recomendaciones generadas: requested=5, returned=1
+2026-12-06 16:43:46 | INFO | book_recommender.recommender | Recomendaciones generadas: requested=5, returned=1
+2026-12-06 16:43:46 | INFO | book_recommender.recommender | Recomendaciones generadas: requested=5, returned=2
+2026-12-06 16:43:46 | INFO | book_recommender.recommender | Recomendaciones generadas: requested=5, returned=1
+2026-12-06 16:43:46 | INFO | book_recommender.pipeline | Resultados de evaluación guardados en: C:\Users\marta\AppData\Local\Temp\pytest-of-marta\pytest-113\test_pipeline_integration0\processed\evaluation_results_2026-12-06.json
+2026-12-06 16:43:46 | INFO | book_recommender.pipeline | Evaluación (book_queries): solicitadas=1, completadas=1, fallidas=0, similitud_media=0.5797386715376658, diversidad=0.0, cobertura=0.5
+2026-12-06 16:43:46 | INFO | book_recommender.pipeline | Evaluación (tag_queries): solicitadas=1, completadas=1, fallidas=0, similitud_media=0.4074012373335845, diversidad=0.4202613284623342, cobertura=1.0
+2026-12-06 16:43:46 | INFO | book_recommender.pipeline | Evaluación (combined_queries): solicitadas=1, completadas=1, fallidas=0, similitud_media=0.30430044802204215, diversidad=0.0, cobertura=0.5
+2026-12-06 16:43:46 | INFO | book_recommender.pipeline | Evaluación offline (book_queries): solicitadas=1, completadas=1, fallidas=0, hit_rate@k=1.0
+2026-12-06 16:43:46 | INFO | book_recommender.pipeline | Evaluación offline (tag_queries): solicitadas=1, completadas=1, fallidas=0, hit_rate@k=1.0
+2026-12-06 16:43:46 | INFO | book_recommender.pipeline | Evaluación offline (combined_queries): solicitadas=1, completadas=1, fallidas=0, hit_rate@k=1.0
+2026-12-06 16:43:46 | INFO | book_recommender.pipeline | Pipeline completado correctamente: books=2, duration=0.18 segundos
+2026-12-06 16:43:46 | INFO | book_recommender.cli | Ejecución del CLI finalizada correctamente.
+2026-12-06 16:43:46 | INFO | book_recommender.cli | Ejecución del CLI finalizada correctamente.
+2026-12-06 16:43:46 | INFO | book_recommender.cli | Ejecución del CLI finalizada correctamente.
+2026-12-06 16:43:46 | INFO | book_recommender.cli | Ejecución del CLI finalizada correctamente.
+2026-12-06 16:43:46 | ERROR | book_recommender.cli | No se ha podido ejecutar el pipeline: No se encuentra el archivo
+2026-12-06 16:43:46 | ERROR | book_recommender.cli | No se ha podido ejecutar el pipeline: Error de validación
+2026-12-06 16:43:46 | ERROR | book_recommender.cli | No se ha podido ejecutar el pipeline: Error de lectura o escritura
+2026-12-06 16:43:46 | ERROR | book_recommender.cli | No se ha podido ejecutar el pipeline: Error al interpretar el CSV
+2026-12-06 16:43:46 | ERROR | book_recommender.cli | No se ha podido ejecutar el pipeline: 'utf-8' codec can't decode byte 0x61 in position 0: error de codificación
+2026-12-06 16:43:46 | INFO | book_recommender.dataset_builder | Iniciando construcción del dataset maestro
+2026-12-06 16:43:46 | INFO | book_recommender.dataset_builder | Datos de entrada: books=3, book_tags=8, tags=6
+2026-12-06 16:43:46 | INFO | book_recommender.tag_filter | Iniciando análisis de etiquetas: tags=6
+2026-12-06 16:43:46 | INFO | book_recommender.tag_filter | Análisis terminado: thematic=5, non_thematic=0, uncertain=1
+2026-12-06 16:43:46 | INFO | book_recommender.dataset_builder | Dataset maestro construido: books=3, columns=15, books_with_tags=2
+2026-12-06 16:43:46 | INFO | book_recommender.dataset_builder | Iniciando construcción del dataset maestro
+2026-12-06 16:43:46 | INFO | book_recommender.dataset_builder | Datos de entrada: books=3, book_tags=8, tags=6
+2026-12-06 16:43:46 | INFO | book_recommender.tag_filter | Iniciando análisis de etiquetas: tags=6
+2026-12-06 16:43:46 | INFO | book_recommender.tag_filter | Análisis terminado: thematic=5, non_thematic=0, uncertain=1
+2026-12-06 16:43:46 | INFO | book_recommender.dataset_builder | Dataset maestro construido: books=3, columns=15, books_with_tags=2
+2026-12-06 16:43:46 | INFO | book_recommender.dataset_builder | Iniciando construcción del dataset maestro
+2026-12-06 16:43:46 | INFO | book_recommender.dataset_builder | Datos de entrada: books=3, book_tags=8, tags=6
+2026-12-06 16:43:46 | INFO | book_recommender.tag_filter | Iniciando análisis de etiquetas: tags=6
+2026-12-06 16:43:46 | INFO | book_recommender.tag_filter | Análisis terminado: thematic=5, non_thematic=0, uncertain=1
+2026-12-06 16:43:46 | INFO | book_recommender.dataset_builder | Dataset maestro construido: books=3, columns=15, books_with_tags=2
+2026-12-06 16:43:46 | INFO | book_recommender.dataset_builder | Iniciando construcción del dataset maestro
+2026-12-06 16:43:46 | INFO | book_recommender.dataset_builder | Datos de entrada: books=3, book_tags=8, tags=6
+2026-12-06 16:43:46 | INFO | book_recommender.tag_filter | Iniciando análisis de etiquetas: tags=6
+2026-12-06 16:43:46 | INFO | book_recommender.tag_filter | Análisis terminado: thematic=5, non_thematic=0, uncertain=1
+2026-12-06 16:43:46 | INFO | book_recommender.dataset_builder | Dataset maestro construido: books=3, columns=15, books_with_tags=2
+2026-12-06 16:43:46 | INFO | book_recommender.dataset_builder | Iniciando construcción del dataset maestro
+2026-12-06 16:43:46 | INFO | book_recommender.dataset_builder | Datos de entrada: books=3, book_tags=8, tags=6
+2026-12-06 16:43:46 | INFO | book_recommender.tag_filter | Iniciando análisis de etiquetas: tags=6
+2026-12-06 16:43:46 | INFO | book_recommender.tag_filter | Análisis terminado: thematic=5, non_thematic=0, uncertain=1
+2026-12-06 16:43:46 | INFO | book_recommender.dataset_builder | Dataset maestro construido: books=3, columns=15, books_with_tags=2
+2026-12-06 16:43:46 | INFO | book_recommender.dataset_builder | Iniciando construcción del dataset maestro
+2026-12-06 16:43:46 | INFO | book_recommender.dataset_builder | Datos de entrada: books=3, book_tags=8, tags=6
+2026-12-06 16:43:46 | INFO | book_recommender.tag_filter | Iniciando análisis de etiquetas: tags=6
+2026-12-06 16:43:46 | INFO | book_recommender.tag_filter | Análisis terminado: thematic=5, non_thematic=0, uncertain=1
+2026-12-06 16:43:46 | INFO | book_recommender.dataset_builder | Dataset maestro construido: books=3, columns=15, books_with_tags=2
+2026-12-06 16:43:46 | INFO | book_recommender.dataset_builder | Iniciando construcción del dataset maestro
+2026-12-06 16:43:46 | INFO | book_recommender.dataset_builder | Datos de entrada: books=3, book_tags=8, tags=6
+2026-12-06 16:43:46 | INFO | book_recommender.tag_filter | Iniciando análisis de etiquetas: tags=6
+2026-12-06 16:43:46 | INFO | book_recommender.tag_filter | Análisis terminado: thematic=5, non_thematic=0, uncertain=1
+2026-12-06 16:43:46 | INFO | book_recommender.dataset_builder | Dataset maestro construido: books=3, columns=15, books_with_tags=2
+2026-12-06 16:43:46 | INFO | book_recommender.dataset_builder | Iniciando guardado del dataset maestro: path=C:\Users\marta\AppData\Local\Temp\pytest-of-marta\pytest-113\test_save_master_dataset_creat0\processed\books_master.csv, rows=3
+2026-12-06 16:43:46 | INFO | book_recommender.dataset_builder | Dataset maestro guardado correctamente: path=C:\Users\marta\AppData\Local\Temp\pytest-of-marta\pytest-113\test_save_master_dataset_creat0\processed\books_master.csv, rows=3
+2026-12-06 16:43:46 | INFO | book_recommender.recommender | Entrenando recomendador: books=5
+2026-12-06 16:43:46 | INFO | book_recommender.recommender | Recomendador entrenado: books=5, features=8
+2026-12-06 16:43:46 | INFO | book_recommender.recommender | Entrenando recomendador: books=5
+2026-12-06 16:43:46 | INFO | book_recommender.recommender | Recomendador entrenado: books=5, features=8
+2026-12-06 16:43:46 | INFO | book_recommender.recommender | Entrenando recomendador: books=5
+2026-12-06 16:43:46 | INFO | book_recommender.recommender | Recomendador entrenado: books=5, features=8
+2026-12-06 16:43:46 | INFO | book_recommender.recommender | Entrenando recomendador: books=5
+2026-12-06 16:43:46 | INFO | book_recommender.recommender | Recomendador entrenado: books=5, features=8
+2026-12-06 16:43:46 | INFO | book_recommender.recommender | Entrenando recomendador: books=5
+2026-12-06 16:43:46 | INFO | book_recommender.recommender | Recomendador entrenado: books=5, features=8
+2026-12-06 16:43:46 | INFO | book_recommender.recommender | Entrenando recomendador: books=5
+2026-12-06 16:43:46 | INFO | book_recommender.recommender | Recomendador entrenado: books=5, features=8
+2026-12-06 16:43:46 | INFO | book_recommender.recommender | Entrenando recomendador: books=5
+2026-12-06 16:43:46 | INFO | book_recommender.recommender | Recomendador entrenado: books=5, features=8
+2026-12-06 16:43:46 | INFO | book_recommender.recommender | Recomendaciones generadas: requested=2, returned=2
+2026-12-06 16:43:46 | INFO | book_recommender.recommender | Recomendaciones generadas: requested=2, returned=2
+2026-12-06 16:43:46 | INFO | book_recommender.recommender | Recomendaciones generadas: requested=2, returned=2
+2026-12-06 16:43:46 | INFO | book_recommender.recommender | Recomendaciones generadas: requested=2, returned=2
+2026-12-06 16:43:46 | INFO | book_recommender.recommender | Recomendaciones generadas: requested=2, returned=2
+2026-12-06 16:43:46 | INFO | book_recommender.recommender | Recomendaciones generadas: requested=2, returned=2
+2026-12-06 16:43:46 | INFO | book_recommender.recommender | Entrenando recomendador: books=5
+2026-12-06 16:43:46 | INFO | book_recommender.recommender | Recomendador entrenado: books=5, features=8
+2026-12-06 16:43:46 | INFO | book_recommender.recommender | Entrenando recomendador: books=5
+2026-12-06 16:43:46 | INFO | book_recommender.recommender | Recomendador entrenado: books=5, features=8
+2026-12-06 16:43:46 | INFO | book_recommender.recommender | Entrenando recomendador: books=5
+2026-12-06 16:43:46 | INFO | book_recommender.recommender | Recomendador entrenado: books=5, features=8
+2026-12-06 16:43:46 | INFO | book_recommender.recommender | Entrenando recomendador: books=5
+2026-12-06 16:43:46 | INFO | book_recommender.recommender | Recomendador entrenado: books=5, features=8
+2026-12-06 16:43:46 | INFO | book_recommender.recommender | Entrenando recomendador: books=5
+2026-12-06 16:43:46 | INFO | book_recommender.recommender | Recomendador entrenado: books=5, features=8
+2026-12-06 16:43:46 | INFO | book_recommender.features | Preparando características textuales: books=1
+2026-12-06 16:43:46 | INFO | book_recommender.features | Características textuales preparadas: books=1
+2026-12-06 16:43:46 | INFO | book_recommender.features | Preparando características textuales: books=1
+2026-12-06 16:43:46 | INFO | book_recommender.features | Características textuales preparadas: books=1
+2026-12-06 16:43:46 | INFO | book_recommender.features | Preparando características textuales: books=1
+2026-12-06 16:43:46 | INFO | book_recommender.features | Características textuales preparadas: books=1
+2026-12-06 16:43:46 | INFO | book_recommender.features | Preparando características textuales: books=1
+2026-12-06 16:43:46 | INFO | book_recommender.features | Características textuales preparadas: books=1
+2026-12-06 16:43:46 | INFO | frontend.api_client | Solicitando catálogo de libros a la API
+2026-12-06 16:43:46 | INFO | frontend.api_client | Catálogo de libros recibido: 2 libros
+2026-12-06 16:43:46 | INFO | frontend.api_client | Solicitando etiquetas disponibles a la API
+2026-12-06 16:43:46 | INFO | frontend.api_client | Etiquetas recibidas: 3
+2026-12-06 16:43:46 | INFO | frontend.api_client | Enviando solicitud de recomendaciones: endpoint=book
+2026-12-06 16:43:46 | INFO | frontend.api_client | Recomendaciones recibidas correctamente: 1 resultados
+2026-12-06 16:43:46 | INFO | frontend.api_client | Enviando solicitud de recomendaciones: endpoint=book
+2026-12-06 16:43:46 | INFO | frontend.api_client | Enviando solicitud de recomendaciones: endpoint=book
+2026-12-06 16:43:46 | INFO | book_recommender.loader | Iniciando carga de datos desde C:\Users\marta\AppData\Local\Temp\pytest-of-marta\pytest-113\test_load_data0
+2026-12-06 16:43:46 | INFO | book_recommender.loader | Archivo cargado: name=books, rows=2
+2026-12-06 16:43:46 | INFO | book_recommender.loader | Archivo cargado: name=ratings, rows=2
+2026-12-06 16:43:46 | INFO | book_recommender.loader | Archivo cargado: name=book_tags, rows=2
+2026-12-06 16:43:46 | INFO | book_recommender.loader | Archivo cargado: name=tags, rows=2
+2026-12-06 16:43:46 | INFO | book_recommender.loader | Archivo cargado: name=to_read, rows=2
+2026-12-06 16:43:46 | INFO | book_recommender.loader | Carga completada: files=5
+2026-12-06 16:43:46 | INFO | book_recommender.loader | Iniciando carga de datos desde C:\Users\marta\AppData\Local\Temp\pytest-of-marta\pytest-113\test_load_data_missing_files0
+2026-12-06 16:43:46 | ERROR | book_recommender.loader | Faltan archivos CSV en C:\Users\marta\AppData\Local\Temp\pytest-of-marta\pytest-113\test_load_data_missing_files0: books.csv, ratings.csv, book_tags.csv, tags.csv, to_read.csv
+2026-12-06 16:43:46 | INFO | book_recommender.recommender | Entrenando recomendador: books=3
+2026-12-06 16:43:46 | INFO | book_recommender.recommender | Recomendador entrenado: books=3, features=6
+2026-12-06 16:43:46 | INFO | book_recommender.recommender | Entrenando recomendador: books=3
+2026-12-06 16:43:46 | INFO | book_recommender.recommender | Recomendador entrenado: books=3, features=6
+2026-12-06 16:43:46 | INFO | book_recommender.recommender | Entrenando recomendador: books=3
+2026-12-06 16:43:46 | INFO | book_recommender.recommender | Recomendador entrenado: books=3, features=6
+2026-12-06 16:43:46 | INFO | book_recommender.recommender | Entrenando recomendador: books=3
+2026-12-06 16:43:46 | INFO | book_recommender.recommender | Recomendador entrenado: books=3, features=6
+2026-12-06 16:43:46 | INFO | book_recommender.recommender | Entrenando recomendador: books=3
+2026-12-06 16:43:46 | INFO | book_recommender.recommender | Recomendador entrenado: books=3, features=6
+2026-12-06 16:43:46 | INFO | book_recommender.recommender | Entrenando recomendador: books=3
+2026-12-06 16:43:46 | INFO | book_recommender.recommender | Recomendador entrenado: books=3, features=6
+2026-12-06 16:43:46 | INFO | book_recommender.recommender | Entrenando recomendador: books=3
+2026-12-06 16:43:46 | INFO | book_recommender.recommender | Recomendador entrenado: books=3, features=6
+2026-12-06 16:43:46 | INFO | book_recommender.recommender | Entrenando recomendador: books=3
+2026-12-06 16:43:46 | INFO | book_recommender.recommender | Recomendador entrenado: books=3, features=6
+2026-12-06 16:43:46 | INFO | book_recommender.model_training | Iniciando entrenamiento del modelo.
+2026-12-06 16:43:46 | INFO | book_recommender.features | Preparando características textuales: books=3
+2026-12-06 16:43:46 | INFO | book_recommender.features | Características textuales preparadas: books=3
+2026-12-06 16:43:46 | INFO | book_recommender.recommender | Entrenando recomendador: books=3
+2026-12-06 16:43:46 | INFO | book_recommender.recommender | Recomendador entrenado: books=3, features=6
+2026-12-06 16:43:46 | INFO | book_recommender.model_training | Modelo guardado correctamente: path=C:\Users\marta\AppData\Local\Temp\pytest-of-marta\pytest-113\test_train_and_save_model0\test_model.joblib
+2026-12-06 16:43:46 | INFO | book_recommender.model_training | Iniciando entrenamiento del modelo.
+2026-12-06 16:43:46 | INFO | book_recommender.features | Preparando características textuales: books=3
+2026-12-06 16:43:46 | INFO | book_recommender.features | Características textuales preparadas: books=3
+2026-12-06 16:43:46 | INFO | book_recommender.recommender | Entrenando recomendador: books=3
+2026-12-06 16:43:46 | INFO | book_recommender.recommender | Recomendador entrenado: books=3, features=6
+2026-12-06 16:43:46 | INFO | book_recommender.model_training | Modelo guardado correctamente: path=C:\Users\marta\AppData\Local\Temp\pytest-of-marta\pytest-113\test_load_model_and_recommend0\test_model.joblib
+2026-12-06 16:43:46 | INFO | book_recommender.model_training | Cargando modelo: path=C:\Users\marta\AppData\Local\Temp\pytest-of-marta\pytest-113\test_load_model_and_recommend0\test_model.joblib
+2026-12-06 16:43:46 | INFO | book_recommender.model_training | Modelo cargado correctamente.
+2026-12-06 16:43:46 | INFO | book_recommender.recommender | Recomendaciones generadas: requested=1, returned=1
+2026-12-06 16:43:46 | INFO | book_recommender.pipeline | Iniciando pipeline: data_dir=C:\Users\marta\AppData\Local\Temp\pytest-of-marta\pytest-113\test_run_pipeline_executes_all0\raw, output_path=C:\Users\marta\AppData\Local\Temp\pytest-of-marta\pytest-113\test_run_pipeline_executes_all0\processed\books_master.csv
+2026-12-06 16:43:46 | INFO | book_recommender.pipeline | Etapa 1/7: carga de datos
+2026-12-06 16:43:46 | INFO | book_recommender.pipeline | Etapa 2/7: validación de datos
+2026-12-06 16:43:46 | WARNING | book_recommender.pipeline | Se han descartado registros inválidos: dataset=books, count=1
+2026-12-06 16:43:46 | INFO | book_recommender.pipeline | Etapa 3/7: construcción del dataset maestro
+2026-12-06 16:43:46 | INFO | book_recommender.pipeline | Etapa 4/7: guardado del dataset maestro
+2026-12-06 16:43:46 | INFO | book_recommender.pipeline | Etapa 5/7: cálculo de métricas
+2026-12-06 16:43:46 | INFO | book_recommender.pipeline | Métricas calculadas: total_books=3, average_rating=4.0000, most_rated_book=Book B
+2026-12-06 16:43:46 | INFO | book_recommender.pipeline | Etapa 6/7: entrenamiento del recomendador
+2026-12-06 16:43:46 | INFO | book_recommender.pipeline | Etapa 7/7: evaluación del recomendador
+2026-12-06 16:43:46 | INFO | book_recommender.pipeline | Evaluación (book_queries): solicitadas=20, completadas=20, fallidas=0, similitud_media=0.85, diversidad=0.4, cobertura=0.15
+2026-12-06 16:43:46 | INFO | book_recommender.pipeline | Pipeline completado correctamente: books=3, duration=0.00 segundos
+2026-12-06 16:43:46 | WARNING | book_recommender.pipeline | Se han descartado registros inválidos: dataset=books, count=1
+2026-12-06 16:43:46 | INFO | book_recommender.pipeline | Iniciando pipeline: data_dir=C:\Users\marta\AppData\Local\Temp\pytest-of-marta\pytest-113\test_run_pipeline_propagates_f0, output_path=C:\Users\marta\AppData\Local\Temp\pytest-of-marta\pytest-113\test_run_pipeline_propagates_f0\output.csv
+2026-12-06 16:43:46 | INFO | book_recommender.pipeline | Etapa 1/7: carga de datos
+2026-12-06 16:43:46 | INFO | book_recommender.recommender | Entrenando recomendador: books=6
+2026-12-06 16:43:46 | INFO | book_recommender.recommender | Recomendador entrenado: books=6, features=9
+2026-12-06 16:43:46 | INFO | book_recommender.recommender | Entrenando recomendador: books=6
+2026-12-06 16:43:46 | INFO | book_recommender.recommender | Recomendador entrenado: books=6, features=9
+2026-12-06 16:43:46 | INFO | book_recommender.recommender | Recomendaciones generadas: requested=2, returned=2
+2026-12-06 16:43:46 | INFO | book_recommender.recommender | Entrenando recomendador: books=6
+2026-12-06 16:43:46 | INFO | book_recommender.recommender | Recomendador entrenado: books=6, features=9
+2026-12-06 16:43:46 | INFO | book_recommender.recommender | Recomendaciones generadas: requested=3, returned=3
+2026-12-06 16:43:46 | INFO | book_recommender.recommender | Entrenando recomendador: books=6
+2026-12-06 16:43:46 | INFO | book_recommender.recommender | Recomendador entrenado: books=6, features=9
+2026-12-06 16:43:46 | INFO | book_recommender.recommender | Entrenando recomendador: books=6
+2026-12-06 16:43:46 | INFO | book_recommender.recommender | Recomendador entrenado: books=6, features=9
+2026-12-06 16:43:46 | INFO | book_recommender.recommender | Entrenando recomendador: books=6
+2026-12-06 16:43:46 | INFO | book_recommender.recommender | Recomendador entrenado: books=6, features=9
+2026-12-06 16:43:46 | INFO | book_recommender.recommender | Entrenando recomendador: books=6
+2026-12-06 16:43:46 | INFO | book_recommender.recommender | Recomendador entrenado: books=6, features=9
+2026-12-06 16:43:46 | INFO | book_recommender.recommender | Recomendaciones generadas: requested=4, returned=4
+2026-12-06 16:43:46 | INFO | book_recommender.recommender | Entrenando recomendador: books=6
+2026-12-06 16:43:46 | INFO | book_recommender.recommender | Recomendador entrenado: books=6, features=9
+2026-12-06 16:43:46 | INFO | book_recommender.recommender | Recomendaciones generadas: requested=4, returned=4
+2026-12-06 16:43:46 | INFO | book_recommender.recommender | Entrenando recomendador: books=6
+2026-12-06 16:43:46 | INFO | book_recommender.recommender | Recomendador entrenado: books=6, features=9
+2026-12-06 16:43:46 | INFO | book_recommender.recommender | Recomendaciones generadas: requested=3, returned=3
+2026-12-06 16:43:46 | INFO | book_recommender.recommender | Entrenando recomendador: books=2
+2026-12-06 16:43:46 | INFO | book_recommender.recommender | Recomendador entrenado: books=2, features=2
+2026-12-06 16:43:46 | INFO | book_recommender.recommender | Recomendaciones generadas: requested=2, returned=2
+2026-12-06 16:43:46 | INFO | book_recommender.tag_filter | Iniciando análisis de etiquetas: tags=3
+2026-12-06 16:43:46 | INFO | book_recommender.tag_filter | Análisis terminado: thematic=1, non_thematic=1, uncertain=1
+2026-12-06 16:43:47 | INFO | book_recommender.validator | Iniciando validación de datasets: datasets=5
+2026-12-06 16:43:47 | INFO | book_recommender.validator | Dataset validado: name=books, valid=1, invalid=0
+2026-12-06 16:43:47 | INFO | book_recommender.validator | Dataset validado: name=ratings, valid=2, invalid=0
+2026-12-06 16:43:47 | INFO | book_recommender.validator | Dataset validado: name=book_tags, valid=1, invalid=0
+2026-12-06 16:43:47 | INFO | book_recommender.validator | Dataset validado: name=tags, valid=3, invalid=0
+2026-12-06 16:43:47 | INFO | book_recommender.validator | Dataset validado: name=to_read, valid=1, invalid=0
+2026-12-06 16:43:47 | INFO | book_recommender.validator | Validación completada correctamente: datasets=5
+2026-12-06 16:43:47 | INFO | book_recommender.validator | Iniciando validación de datasets: datasets=5
+2026-12-06 16:43:47 | INFO | book_recommender.validator | Dataset validado: name=books, valid=1, invalid=0
+2026-12-06 16:43:47 | INFO | book_recommender.validator | Dataset validado: name=ratings, valid=1, invalid=1
+2026-12-06 16:43:47 | WARNING | book_recommender.validator | Se han encontrado filas inválidas: dataset=ratings, count=1
+2026-12-06 16:43:47 | INFO | book_recommender.validator | Dataset validado: name=book_tags, valid=1, invalid=0
+2026-12-06 16:43:47 | INFO | book_recommender.validator | Dataset validado: name=tags, valid=3, invalid=0
+2026-12-06 16:43:47 | INFO | book_recommender.validator | Dataset validado: name=to_read, valid=1, invalid=0
+2026-12-06 16:43:47 | INFO | book_recommender.validator | Validación completada correctamente: datasets=5
+2026-12-06 16:43:47 | INFO | book_recommender.validator | Iniciando validación de datasets: datasets=4
+2026-12-06 16:43:47 | ERROR | book_recommender.validator | Faltan datasets necesarios para validar: tags
+2026-12-06 16:44:41 | INFO | api.app | Iniciando Book Recommender API
+2026-12-06 16:44:41 | INFO | api.app | Modelo cargado correctamente: 3 libros
+2026-12-06 16:44:41 | INFO | httpx | HTTP Request: GET http://testserver/ "HTTP/1.1 200 OK"
+2026-12-06 16:44:41 | INFO | api.app | Book Recommender API detenida
+2026-12-06 16:44:41 | INFO | api.app | Iniciando Book Recommender API
+2026-12-06 16:44:41 | INFO | api.app | Modelo cargado correctamente: 3 libros
+2026-12-06 16:44:41 | INFO | httpx | HTTP Request: GET http://testserver/health "HTTP/1.1 200 OK"
+2026-12-06 16:44:41 | INFO | api.app | Book Recommender API detenida
+2026-12-06 16:44:41 | INFO | api.app | Iniciando Book Recommender API
+2026-12-06 16:44:41 | INFO | api.app | Modelo cargado correctamente: 3 libros
+2026-12-06 16:44:41 | INFO | httpx | HTTP Request: GET http://testserver/books "HTTP/1.1 200 OK"
+2026-12-06 16:44:41 | INFO | api.app | Book Recommender API detenida
+2026-12-06 16:44:41 | INFO | api.app | Iniciando Book Recommender API
+2026-12-06 16:44:41 | INFO | api.app | Modelo cargado correctamente: 3 libros
+2026-12-06 16:44:41 | INFO | api.app | Solicitud de recomendaciones por etiquetas: ['fantasy']
+2026-12-06 16:44:41 | INFO | api.app | Recomendaciones por etiquetas generadas correctamente: 2 resultados
+2026-12-06 16:44:41 | INFO | httpx | HTTP Request: POST http://testserver/recommend/tags "HTTP/1.1 200 OK"
+2026-12-06 16:44:41 | INFO | api.app | Book Recommender API detenida
+2026-12-06 16:44:41 | INFO | book_recommender.pipeline | Iniciando pipeline: data_dir=C:\Users\marta\AppData\Local\Temp\pytest-of-marta\pytest-114\test_pipeline_integration0\raw, output_path=C:\Users\marta\AppData\Local\Temp\pytest-of-marta\pytest-114\test_pipeline_integration0\processed\books_master.csv
+2026-12-06 16:44:41 | INFO | book_recommender.pipeline | Etapa 1/7: carga de datos
+2026-12-06 16:44:41 | INFO | book_recommender.loader | Iniciando carga de datos desde C:\Users\marta\AppData\Local\Temp\pytest-of-marta\pytest-114\test_pipeline_integration0\raw
+2026-12-06 16:44:41 | INFO | book_recommender.loader | Archivo cargado: name=books, rows=2
+2026-12-06 16:44:41 | INFO | book_recommender.loader | Archivo cargado: name=ratings, rows=3
+2026-12-06 16:44:41 | INFO | book_recommender.loader | Archivo cargado: name=book_tags, rows=3
+2026-12-06 16:44:41 | INFO | book_recommender.loader | Archivo cargado: name=tags, rows=2
+2026-12-06 16:44:41 | INFO | book_recommender.loader | Archivo cargado: name=to_read, rows=2
+2026-12-06 16:44:41 | INFO | book_recommender.loader | Carga completada: files=5
+2026-12-06 16:44:41 | INFO | book_recommender.pipeline | Etapa 2/7: validación de datos
+2026-12-06 16:44:41 | INFO | book_recommender.validator | Iniciando validación de datasets: datasets=5
+2026-12-06 16:44:41 | INFO | book_recommender.validator | Dataset validado: name=books, valid=2, invalid=0
+2026-12-06 16:44:41 | INFO | book_recommender.validator | Dataset validado: name=ratings, valid=3, invalid=0
+2026-12-06 16:44:41 | INFO | book_recommender.validator | Dataset validado: name=book_tags, valid=3, invalid=0
+2026-12-06 16:44:41 | INFO | book_recommender.validator | Dataset validado: name=tags, valid=2, invalid=0
+2026-12-06 16:44:41 | INFO | book_recommender.validator | Dataset validado: name=to_read, valid=2, invalid=0
+2026-12-06 16:44:41 | INFO | book_recommender.validator | Validación completada correctamente: datasets=5
+2026-12-06 16:44:41 | INFO | book_recommender.pipeline | Etapa 3/7: construcción del dataset maestro
+2026-12-06 16:44:41 | INFO | book_recommender.dataset_builder | Iniciando construcción del dataset maestro
+2026-12-06 16:44:41 | INFO | book_recommender.dataset_builder | Datos de entrada: books=2, book_tags=3, tags=2
+2026-12-06 16:44:41 | INFO | book_recommender.tag_filter | Iniciando análisis de etiquetas: tags=2
+2026-12-06 16:44:41 | INFO | book_recommender.tag_filter | Análisis terminado: thematic=2, non_thematic=0, uncertain=0
+2026-12-06 16:44:41 | INFO | book_recommender.dataset_builder | Dataset maestro construido: books=2, columns=15, books_with_tags=2
+2026-12-06 16:44:41 | INFO | book_recommender.pipeline | Etapa 4/7: guardado del dataset maestro
+2026-12-06 16:44:41 | INFO | book_recommender.dataset_builder | Iniciando guardado del dataset maestro: path=C:\Users\marta\AppData\Local\Temp\pytest-of-marta\pytest-114\test_pipeline_integration0\processed\books_master.csv, rows=2
+2026-12-06 16:44:41 | INFO | book_recommender.dataset_builder | Dataset maestro guardado correctamente: path=C:\Users\marta\AppData\Local\Temp\pytest-of-marta\pytest-114\test_pipeline_integration0\processed\books_master.csv, rows=2
+2026-12-06 16:44:41 | INFO | book_recommender.pipeline | Etapa 5/7: cálculo de métricas
+2026-12-06 16:44:41 | INFO | book_recommender.pipeline | Métricas calculadas: total_books=2, average_rating=4.0000, most_rated_book=Libro Uno
+2026-12-06 16:44:41 | INFO | book_recommender.pipeline | Etapa 6/7: entrenamiento del recomendador
+2026-12-06 16:44:41 | INFO | book_recommender.model_training | Iniciando entrenamiento del modelo.
+2026-12-06 16:44:41 | INFO | book_recommender.features | Preparando características textuales: books=2
+2026-12-06 16:44:41 | INFO | book_recommender.features | Características textuales preparadas: books=2
+2026-12-06 16:44:41 | INFO | book_recommender.recommender | Entrenando recomendador: books=2
+2026-12-06 16:44:41 | INFO | book_recommender.recommender | Recomendador entrenado: books=2, features=2
+2026-12-06 16:44:41 | INFO | book_recommender.model_training | Modelo guardado correctamente: path=C:\Users\marta\AppData\Local\Temp\pytest-of-marta\pytest-114\test_pipeline_integration0\artifacts\test_book_recommender.joblib
+2026-12-06 16:44:41 | INFO | book_recommender.pipeline | Etapa 7/7: evaluación del recomendador
+2026-12-06 16:44:41 | INFO | book_recommender.recommender | Recomendaciones generadas: requested=5, returned=1
+2026-12-06 16:44:41 | INFO | book_recommender.recommender | Recomendaciones generadas: requested=5, returned=2
+2026-12-06 16:44:41 | INFO | book_recommender.recommender | Recomendaciones generadas: requested=5, returned=1
+2026-12-06 16:44:41 | INFO | book_recommender.recommender | Recomendaciones generadas: requested=5, returned=1
+2026-12-06 16:44:41 | INFO | book_recommender.recommender | Recomendaciones generadas: requested=5, returned=2
+2026-12-06 16:44:41 | INFO | book_recommender.recommender | Recomendaciones generadas: requested=5, returned=1
+2026-12-06 16:44:41 | INFO | book_recommender.pipeline | Resultados de evaluación guardados en: C:\Users\marta\AppData\Local\Temp\pytest-of-marta\pytest-114\test_pipeline_integration0\processed\evaluation_results_2026-12-06.json
+2026-12-06 16:44:41 | INFO | book_recommender.pipeline | Evaluación (book_queries): solicitadas=1, completadas=1, fallidas=0, similitud_media=0.5797386715376658, diversidad=0.0, cobertura=0.5
+2026-12-06 16:44:41 | INFO | book_recommender.pipeline | Evaluación (tag_queries): solicitadas=1, completadas=1, fallidas=0, similitud_media=0.4074012373335845, diversidad=0.4202613284623342, cobertura=1.0
+2026-12-06 16:44:41 | INFO | book_recommender.pipeline | Evaluación (combined_queries): solicitadas=1, completadas=1, fallidas=0, similitud_media=0.30430044802204215, diversidad=0.0, cobertura=0.5
+2026-12-06 16:44:41 | INFO | book_recommender.pipeline | Evaluación offline (book_queries): solicitadas=1, completadas=1, fallidas=0, hit_rate@k=1.0
+2026-12-06 16:44:41 | INFO | book_recommender.pipeline | Evaluación offline (tag_queries): solicitadas=1, completadas=1, fallidas=0, hit_rate@k=1.0
+2026-12-06 16:44:41 | INFO | book_recommender.pipeline | Evaluación offline (combined_queries): solicitadas=1, completadas=1, fallidas=0, hit_rate@k=1.0
+2026-12-06 16:44:41 | INFO | book_recommender.pipeline | Pipeline completado correctamente: books=2, duration=0.36 segundos
+2026-12-06 16:45:07 | INFO | api.app | Iniciando Book Recommender API
+2026-12-06 16:45:07 | INFO | api.app | Modelo cargado correctamente: 3 libros
+2026-12-06 16:45:07 | INFO | httpx | HTTP Request: GET http://testserver/ "HTTP/1.1 200 OK"
+2026-12-06 16:45:07 | INFO | api.app | Book Recommender API detenida
+2026-12-06 16:45:07 | INFO | api.app | Iniciando Book Recommender API
+2026-12-06 16:45:07 | INFO | api.app | Modelo cargado correctamente: 3 libros
+2026-12-06 16:45:07 | INFO | httpx | HTTP Request: GET http://testserver/health "HTTP/1.1 200 OK"
+2026-12-06 16:45:07 | INFO | api.app | Book Recommender API detenida
+2026-12-06 16:45:07 | INFO | api.app | Iniciando Book Recommender API
+2026-12-06 16:45:07 | INFO | api.app | Modelo cargado correctamente: 3 libros
+2026-12-06 16:45:07 | INFO | httpx | HTTP Request: GET http://testserver/books "HTTP/1.1 200 OK"
+2026-12-06 16:45:07 | INFO | api.app | Book Recommender API detenida
+2026-12-06 16:45:07 | INFO | api.app | Iniciando Book Recommender API
+2026-12-06 16:45:07 | INFO | api.app | Modelo cargado correctamente: 3 libros
+2026-12-06 16:45:07 | INFO | api.app | Solicitud de recomendaciones por etiquetas: ['fantasy']
+2026-12-06 16:45:07 | INFO | api.app | Recomendaciones por etiquetas generadas correctamente: 2 resultados
+2026-12-06 16:45:07 | INFO | httpx | HTTP Request: POST http://testserver/recommend/tags "HTTP/1.1 200 OK"
+2026-12-06 16:45:07 | INFO | api.app | Book Recommender API detenida
+2026-12-06 16:45:07 | INFO | book_recommender.pipeline | Iniciando pipeline: data_dir=C:\Users\marta\AppData\Local\Temp\pytest-of-marta\pytest-115\test_pipeline_integration0\raw, output_path=C:\Users\marta\AppData\Local\Temp\pytest-of-marta\pytest-115\test_pipeline_integration0\processed\books_master.csv
+2026-12-06 16:45:07 | INFO | book_recommender.pipeline | Etapa 1/7: carga de datos
+2026-12-06 16:45:07 | INFO | book_recommender.loader | Iniciando carga de datos desde C:\Users\marta\AppData\Local\Temp\pytest-of-marta\pytest-115\test_pipeline_integration0\raw
+2026-12-06 16:45:07 | INFO | book_recommender.loader | Archivo cargado: name=books, rows=2
+2026-12-06 16:45:07 | INFO | book_recommender.loader | Archivo cargado: name=ratings, rows=3
+2026-12-06 16:45:07 | INFO | book_recommender.loader | Archivo cargado: name=book_tags, rows=3
+2026-12-06 16:45:07 | INFO | book_recommender.loader | Archivo cargado: name=tags, rows=2
+2026-12-06 16:45:07 | INFO | book_recommender.loader | Archivo cargado: name=to_read, rows=2
+2026-12-06 16:45:07 | INFO | book_recommender.loader | Carga completada: files=5
+2026-12-06 16:45:07 | INFO | book_recommender.pipeline | Etapa 2/7: validación de datos
+2026-12-06 16:45:07 | INFO | book_recommender.validator | Iniciando validación de datasets: datasets=5
+2026-12-06 16:45:07 | INFO | book_recommender.validator | Dataset validado: name=books, valid=2, invalid=0
+2026-12-06 16:45:07 | INFO | book_recommender.validator | Dataset validado: name=ratings, valid=3, invalid=0
+2026-12-06 16:45:07 | INFO | book_recommender.validator | Dataset validado: name=book_tags, valid=3, invalid=0
+2026-12-06 16:45:07 | INFO | book_recommender.validator | Dataset validado: name=tags, valid=2, invalid=0
+2026-12-06 16:45:07 | INFO | book_recommender.validator | Dataset validado: name=to_read, valid=2, invalid=0
+2026-12-06 16:45:07 | INFO | book_recommender.validator | Validación completada correctamente: datasets=5
+2026-12-06 16:45:07 | INFO | book_recommender.pipeline | Etapa 3/7: construcción del dataset maestro
+2026-12-06 16:45:07 | INFO | book_recommender.dataset_builder | Iniciando construcción del dataset maestro
+2026-12-06 16:45:07 | INFO | book_recommender.dataset_builder | Datos de entrada: books=2, book_tags=3, tags=2
+2026-12-06 16:45:07 | INFO | book_recommender.tag_filter | Iniciando análisis de etiquetas: tags=2
+2026-12-06 16:45:07 | INFO | book_recommender.tag_filter | Análisis terminado: thematic=2, non_thematic=0, uncertain=0
+2026-12-06 16:45:07 | INFO | book_recommender.dataset_builder | Dataset maestro construido: books=2, columns=15, books_with_tags=2
+2026-12-06 16:45:07 | INFO | book_recommender.pipeline | Etapa 4/7: guardado del dataset maestro
+2026-12-06 16:45:07 | INFO | book_recommender.dataset_builder | Iniciando guardado del dataset maestro: path=C:\Users\marta\AppData\Local\Temp\pytest-of-marta\pytest-115\test_pipeline_integration0\processed\books_master.csv, rows=2
+2026-12-06 16:45:07 | INFO | book_recommender.dataset_builder | Dataset maestro guardado correctamente: path=C:\Users\marta\AppData\Local\Temp\pytest-of-marta\pytest-115\test_pipeline_integration0\processed\books_master.csv, rows=2
+2026-12-06 16:45:07 | INFO | book_recommender.pipeline | Etapa 5/7: cálculo de métricas
+2026-12-06 16:45:07 | INFO | book_recommender.pipeline | Métricas calculadas: total_books=2, average_rating=4.0000, most_rated_book=Libro Uno
+2026-12-06 16:45:07 | INFO | book_recommender.pipeline | Etapa 6/7: entrenamiento del recomendador
+2026-12-06 16:45:07 | INFO | book_recommender.model_training | Iniciando entrenamiento del modelo.
+2026-12-06 16:45:07 | INFO | book_recommender.features | Preparando características textuales: books=2
+2026-12-06 16:45:07 | INFO | book_recommender.features | Características textuales preparadas: books=2
+2026-12-06 16:45:07 | INFO | book_recommender.recommender | Entrenando recomendador: books=2
+2026-12-06 16:45:07 | INFO | book_recommender.recommender | Recomendador entrenado: books=2, features=2
+2026-12-06 16:45:07 | INFO | book_recommender.model_training | Modelo guardado correctamente: path=C:\Users\marta\AppData\Local\Temp\pytest-of-marta\pytest-115\test_pipeline_integration0\artifacts\test_book_recommender.joblib
+2026-12-06 16:45:07 | INFO | book_recommender.pipeline | Etapa 7/7: evaluación del recomendador
+2026-12-06 16:45:07 | INFO | book_recommender.recommender | Recomendaciones generadas: requested=5, returned=1
+2026-12-06 16:45:07 | INFO | book_recommender.recommender | Recomendaciones generadas: requested=5, returned=2
+2026-12-06 16:45:07 | INFO | book_recommender.recommender | Recomendaciones generadas: requested=5, returned=1
+2026-12-06 16:45:07 | INFO | book_recommender.recommender | Recomendaciones generadas: requested=5, returned=1
+2026-12-06 16:45:07 | INFO | book_recommender.recommender | Recomendaciones generadas: requested=5, returned=2
+2026-12-06 16:45:07 | INFO | book_recommender.recommender | Recomendaciones generadas: requested=5, returned=1
+2026-12-06 16:45:07 | INFO | book_recommender.pipeline | Resultados de evaluación guardados en: C:\Users\marta\AppData\Local\Temp\pytest-of-marta\pytest-115\test_pipeline_integration0\processed\evaluation_results_2026-12-06.json
+2026-12-06 16:45:07 | INFO | book_recommender.pipeline | Evaluación (book_queries): solicitadas=1, completadas=1, fallidas=0, similitud_media=0.5797386715376658, diversidad=0.0, cobertura=0.5
+2026-12-06 16:45:07 | INFO | book_recommender.pipeline | Evaluación (tag_queries): solicitadas=1, completadas=1, fallidas=0, similitud_media=0.4074012373335845, diversidad=0.4202613284623342, cobertura=1.0
+2026-12-06 16:45:07 | INFO | book_recommender.pipeline | Evaluación (combined_queries): solicitadas=1, completadas=1, fallidas=0, similitud_media=0.30430044802204215, diversidad=0.0, cobertura=0.5
+2026-12-06 16:45:07 | INFO | book_recommender.pipeline | Evaluación offline (book_queries): solicitadas=1, completadas=1, fallidas=0, hit_rate@k=1.0
+2026-12-06 16:45:07 | INFO | book_recommender.pipeline | Evaluación offline (tag_queries): solicitadas=1, completadas=1, fallidas=0, hit_rate@k=1.0
+2026-12-06 16:45:07 | INFO | book_recommender.pipeline | Evaluación offline (combined_queries): solicitadas=1, completadas=1, fallidas=0, hit_rate@k=1.0
+2026-12-06 16:45:07 | INFO | book_recommender.pipeline | Pipeline completado correctamente: books=2, duration=0.15 segundos
+2026-12-06 16:45:07 | INFO | book_recommender.cli | Ejecución del CLI finalizada correctamente.
+2026-12-06 16:45:07 | INFO | book_recommender.cli | Ejecución del CLI finalizada correctamente.
+2026-12-06 16:45:07 | INFO | book_recommender.cli | Ejecución del CLI finalizada correctamente.
+2026-12-06 16:45:07 | INFO | book_recommender.cli | Ejecución del CLI finalizada correctamente.
+2026-12-06 16:45:07 | ERROR | book_recommender.cli | No se ha podido ejecutar el pipeline: No se encuentra el archivo
+2026-12-06 16:45:07 | ERROR | book_recommender.cli | No se ha podido ejecutar el pipeline: Error de validación
+2026-12-06 16:45:07 | ERROR | book_recommender.cli | No se ha podido ejecutar el pipeline: Error de lectura o escritura
+2026-12-06 16:45:07 | ERROR | book_recommender.cli | No se ha podido ejecutar el pipeline: Error al interpretar el CSV
+2026-12-06 16:45:07 | ERROR | book_recommender.cli | No se ha podido ejecutar el pipeline: 'utf-8' codec can't decode byte 0x61 in position 0: error de codificación
+2026-12-06 16:45:07 | INFO | book_recommender.dataset_builder | Iniciando construcción del dataset maestro
+2026-12-06 16:45:07 | INFO | book_recommender.dataset_builder | Datos de entrada: books=3, book_tags=8, tags=6
+2026-12-06 16:45:07 | INFO | book_recommender.tag_filter | Iniciando análisis de etiquetas: tags=6
+2026-12-06 16:45:07 | INFO | book_recommender.tag_filter | Análisis terminado: thematic=5, non_thematic=0, uncertain=1
+2026-12-06 16:45:07 | INFO | book_recommender.dataset_builder | Dataset maestro construido: books=3, columns=15, books_with_tags=2
+2026-12-06 16:45:07 | INFO | book_recommender.dataset_builder | Iniciando construcción del dataset maestro
+2026-12-06 16:45:07 | INFO | book_recommender.dataset_builder | Datos de entrada: books=3, book_tags=8, tags=6
+2026-12-06 16:45:07 | INFO | book_recommender.tag_filter | Iniciando análisis de etiquetas: tags=6
+2026-12-06 16:45:07 | INFO | book_recommender.tag_filter | Análisis terminado: thematic=5, non_thematic=0, uncertain=1
+2026-12-06 16:45:07 | INFO | book_recommender.dataset_builder | Dataset maestro construido: books=3, columns=15, books_with_tags=2
+2026-12-06 16:45:07 | INFO | book_recommender.dataset_builder | Iniciando construcción del dataset maestro
+2026-12-06 16:45:07 | INFO | book_recommender.dataset_builder | Datos de entrada: books=3, book_tags=8, tags=6
+2026-12-06 16:45:07 | INFO | book_recommender.tag_filter | Iniciando análisis de etiquetas: tags=6
+2026-12-06 16:45:07 | INFO | book_recommender.tag_filter | Análisis terminado: thematic=5, non_thematic=0, uncertain=1
+2026-12-06 16:45:07 | INFO | book_recommender.dataset_builder | Dataset maestro construido: books=3, columns=15, books_with_tags=2
+2026-12-06 16:45:07 | INFO | book_recommender.dataset_builder | Iniciando construcción del dataset maestro
+2026-12-06 16:45:07 | INFO | book_recommender.dataset_builder | Datos de entrada: books=3, book_tags=8, tags=6
+2026-12-06 16:45:07 | INFO | book_recommender.tag_filter | Iniciando análisis de etiquetas: tags=6
+2026-12-06 16:45:07 | INFO | book_recommender.tag_filter | Análisis terminado: thematic=5, non_thematic=0, uncertain=1
+2026-12-06 16:45:07 | INFO | book_recommender.dataset_builder | Dataset maestro construido: books=3, columns=15, books_with_tags=2
+2026-12-06 16:45:07 | INFO | book_recommender.dataset_builder | Iniciando construcción del dataset maestro
+2026-12-06 16:45:07 | INFO | book_recommender.dataset_builder | Datos de entrada: books=3, book_tags=8, tags=6
+2026-12-06 16:45:07 | INFO | book_recommender.tag_filter | Iniciando análisis de etiquetas: tags=6
+2026-12-06 16:45:07 | INFO | book_recommender.tag_filter | Análisis terminado: thematic=5, non_thematic=0, uncertain=1
+2026-12-06 16:45:07 | INFO | book_recommender.dataset_builder | Dataset maestro construido: books=3, columns=15, books_with_tags=2
+2026-12-06 16:45:07 | INFO | book_recommender.dataset_builder | Iniciando construcción del dataset maestro
+2026-12-06 16:45:07 | INFO | book_recommender.dataset_builder | Datos de entrada: books=3, book_tags=8, tags=6
+2026-12-06 16:45:07 | INFO | book_recommender.tag_filter | Iniciando análisis de etiquetas: tags=6
+2026-12-06 16:45:07 | INFO | book_recommender.tag_filter | Análisis terminado: thematic=5, non_thematic=0, uncertain=1
+2026-12-06 16:45:07 | INFO | book_recommender.dataset_builder | Dataset maestro construido: books=3, columns=15, books_with_tags=2
+2026-12-06 16:45:07 | INFO | book_recommender.dataset_builder | Iniciando construcción del dataset maestro
+2026-12-06 16:45:07 | INFO | book_recommender.dataset_builder | Datos de entrada: books=3, book_tags=8, tags=6
+2026-12-06 16:45:07 | INFO | book_recommender.tag_filter | Iniciando análisis de etiquetas: tags=6
+2026-12-06 16:45:07 | INFO | book_recommender.tag_filter | Análisis terminado: thematic=5, non_thematic=0, uncertain=1
+2026-12-06 16:45:07 | INFO | book_recommender.dataset_builder | Dataset maestro construido: books=3, columns=15, books_with_tags=2
+2026-12-06 16:45:07 | INFO | book_recommender.dataset_builder | Iniciando guardado del dataset maestro: path=C:\Users\marta\AppData\Local\Temp\pytest-of-marta\pytest-115\test_save_master_dataset_creat0\processed\books_master.csv, rows=3
+2026-12-06 16:45:07 | INFO | book_recommender.dataset_builder | Dataset maestro guardado correctamente: path=C:\Users\marta\AppData\Local\Temp\pytest-of-marta\pytest-115\test_save_master_dataset_creat0\processed\books_master.csv, rows=3
+2026-12-06 16:45:07 | INFO | book_recommender.recommender | Entrenando recomendador: books=5
+2026-12-06 16:45:07 | INFO | book_recommender.recommender | Recomendador entrenado: books=5, features=8
+2026-12-06 16:45:07 | INFO | book_recommender.recommender | Entrenando recomendador: books=5
+2026-12-06 16:45:07 | INFO | book_recommender.recommender | Recomendador entrenado: books=5, features=8
+2026-12-06 16:45:07 | INFO | book_recommender.recommender | Entrenando recomendador: books=5
+2026-12-06 16:45:07 | INFO | book_recommender.recommender | Recomendador entrenado: books=5, features=8
+2026-12-06 16:45:07 | INFO | book_recommender.recommender | Entrenando recomendador: books=5
+2026-12-06 16:45:07 | INFO | book_recommender.recommender | Recomendador entrenado: books=5, features=8
+2026-12-06 16:45:07 | INFO | book_recommender.recommender | Entrenando recomendador: books=5
+2026-12-06 16:45:07 | INFO | book_recommender.recommender | Recomendador entrenado: books=5, features=8
+2026-12-06 16:45:07 | INFO | book_recommender.recommender | Entrenando recomendador: books=5
+2026-12-06 16:45:07 | INFO | book_recommender.recommender | Recomendador entrenado: books=5, features=8
+2026-12-06 16:45:07 | INFO | book_recommender.recommender | Entrenando recomendador: books=5
+2026-12-06 16:45:07 | INFO | book_recommender.recommender | Recomendador entrenado: books=5, features=8
+2026-12-06 16:45:07 | INFO | book_recommender.recommender | Recomendaciones generadas: requested=2, returned=2
+2026-12-06 16:45:07 | INFO | book_recommender.recommender | Recomendaciones generadas: requested=2, returned=2
+2026-12-06 16:45:07 | INFO | book_recommender.recommender | Recomendaciones generadas: requested=2, returned=2
+2026-12-06 16:45:07 | INFO | book_recommender.recommender | Recomendaciones generadas: requested=2, returned=2
+2026-12-06 16:45:07 | INFO | book_recommender.recommender | Recomendaciones generadas: requested=2, returned=2
+2026-12-06 16:45:07 | INFO | book_recommender.recommender | Recomendaciones generadas: requested=2, returned=2
+2026-12-06 16:45:07 | INFO | book_recommender.recommender | Entrenando recomendador: books=5
+2026-12-06 16:45:07 | INFO | book_recommender.recommender | Recomendador entrenado: books=5, features=8
+2026-12-06 16:45:07 | INFO | book_recommender.recommender | Entrenando recomendador: books=5
+2026-12-06 16:45:07 | INFO | book_recommender.recommender | Recomendador entrenado: books=5, features=8
+2026-12-06 16:45:07 | INFO | book_recommender.recommender | Entrenando recomendador: books=5
+2026-12-06 16:45:07 | INFO | book_recommender.recommender | Recomendador entrenado: books=5, features=8
+2026-12-06 16:45:07 | INFO | book_recommender.recommender | Entrenando recomendador: books=5
+2026-12-06 16:45:07 | INFO | book_recommender.recommender | Recomendador entrenado: books=5, features=8
+2026-12-06 16:45:07 | INFO | book_recommender.recommender | Entrenando recomendador: books=5
+2026-12-06 16:45:07 | INFO | book_recommender.recommender | Recomendador entrenado: books=5, features=8
+2026-12-06 16:45:07 | INFO | book_recommender.features | Preparando características textuales: books=1
+2026-12-06 16:45:08 | INFO | book_recommender.features | Características textuales preparadas: books=1
+2026-12-06 16:45:08 | INFO | book_recommender.features | Preparando características textuales: books=1
+2026-12-06 16:45:08 | INFO | book_recommender.features | Características textuales preparadas: books=1
+2026-12-06 16:45:08 | INFO | book_recommender.features | Preparando características textuales: books=1
+2026-12-06 16:45:08 | INFO | book_recommender.features | Características textuales preparadas: books=1
+2026-12-06 16:45:08 | INFO | book_recommender.features | Preparando características textuales: books=1
+2026-12-06 16:45:08 | INFO | book_recommender.features | Características textuales preparadas: books=1
+2026-12-06 16:45:08 | INFO | frontend.api_client | Solicitando catálogo de libros a la API
+2026-12-06 16:45:08 | INFO | frontend.api_client | Catálogo de libros recibido: 2 libros
+2026-12-06 16:45:08 | INFO | frontend.api_client | Solicitando etiquetas disponibles a la API
+2026-12-06 16:45:08 | INFO | frontend.api_client | Etiquetas recibidas: 3
+2026-12-06 16:45:08 | INFO | frontend.api_client | Enviando solicitud de recomendaciones: endpoint=book
+2026-12-06 16:45:08 | INFO | frontend.api_client | Recomendaciones recibidas correctamente: 1 resultados
+2026-12-06 16:45:08 | INFO | frontend.api_client | Enviando solicitud de recomendaciones: endpoint=book
+2026-12-06 16:45:08 | INFO | frontend.api_client | Enviando solicitud de recomendaciones: endpoint=book
+2026-12-06 16:45:08 | INFO | book_recommender.loader | Iniciando carga de datos desde C:\Users\marta\AppData\Local\Temp\pytest-of-marta\pytest-115\test_load_data0
+2026-12-06 16:45:08 | INFO | book_recommender.loader | Archivo cargado: name=books, rows=2
+2026-12-06 16:45:08 | INFO | book_recommender.loader | Archivo cargado: name=ratings, rows=2
+2026-12-06 16:45:08 | INFO | book_recommender.loader | Archivo cargado: name=book_tags, rows=2
+2026-12-06 16:45:08 | INFO | book_recommender.loader | Archivo cargado: name=tags, rows=2
+2026-12-06 16:45:08 | INFO | book_recommender.loader | Archivo cargado: name=to_read, rows=2
+2026-12-06 16:45:08 | INFO | book_recommender.loader | Carga completada: files=5
+2026-12-06 16:45:08 | INFO | book_recommender.loader | Iniciando carga de datos desde C:\Users\marta\AppData\Local\Temp\pytest-of-marta\pytest-115\test_load_data_missing_files0
+2026-12-06 16:45:08 | ERROR | book_recommender.loader | Faltan archivos CSV en C:\Users\marta\AppData\Local\Temp\pytest-of-marta\pytest-115\test_load_data_missing_files0: books.csv, ratings.csv, book_tags.csv, tags.csv, to_read.csv
+2026-12-06 16:45:08 | INFO | book_recommender.recommender | Entrenando recomendador: books=3
+2026-12-06 16:45:08 | INFO | book_recommender.recommender | Recomendador entrenado: books=3, features=6
+2026-12-06 16:45:08 | INFO | book_recommender.recommender | Entrenando recomendador: books=3
+2026-12-06 16:45:08 | INFO | book_recommender.recommender | Recomendador entrenado: books=3, features=6
+2026-12-06 16:45:08 | INFO | book_recommender.recommender | Entrenando recomendador: books=3
+2026-12-06 16:45:08 | INFO | book_recommender.recommender | Recomendador entrenado: books=3, features=6
+2026-12-06 16:45:08 | INFO | book_recommender.recommender | Entrenando recomendador: books=3
+2026-12-06 16:45:08 | INFO | book_recommender.recommender | Recomendador entrenado: books=3, features=6
+2026-12-06 16:45:08 | INFO | book_recommender.recommender | Entrenando recomendador: books=3
+2026-12-06 16:45:08 | INFO | book_recommender.recommender | Recomendador entrenado: books=3, features=6
+2026-12-06 16:45:08 | INFO | book_recommender.recommender | Entrenando recomendador: books=3
+2026-12-06 16:45:08 | INFO | book_recommender.recommender | Recomendador entrenado: books=3, features=6
+2026-12-06 16:45:08 | INFO | book_recommender.recommender | Entrenando recomendador: books=3
+2026-12-06 16:45:08 | INFO | book_recommender.recommender | Recomendador entrenado: books=3, features=6
+2026-12-06 16:45:08 | INFO | book_recommender.recommender | Entrenando recomendador: books=3
+2026-12-06 16:45:08 | INFO | book_recommender.recommender | Recomendador entrenado: books=3, features=6
+2026-12-06 16:45:08 | INFO | book_recommender.model_training | Iniciando entrenamiento del modelo.
+2026-12-06 16:45:08 | INFO | book_recommender.features | Preparando características textuales: books=3
+2026-12-06 16:45:08 | INFO | book_recommender.features | Características textuales preparadas: books=3
+2026-12-06 16:45:08 | INFO | book_recommender.recommender | Entrenando recomendador: books=3
+2026-12-06 16:45:08 | INFO | book_recommender.recommender | Recomendador entrenado: books=3, features=6
+2026-12-06 16:45:08 | INFO | book_recommender.model_training | Modelo guardado correctamente: path=C:\Users\marta\AppData\Local\Temp\pytest-of-marta\pytest-115\test_train_and_save_model0\test_model.joblib
+2026-12-06 16:45:08 | INFO | book_recommender.model_training | Iniciando entrenamiento del modelo.
+2026-12-06 16:45:08 | INFO | book_recommender.features | Preparando características textuales: books=3
+2026-12-06 16:45:08 | INFO | book_recommender.features | Características textuales preparadas: books=3
+2026-12-06 16:45:08 | INFO | book_recommender.recommender | Entrenando recomendador: books=3
+2026-12-06 16:45:08 | INFO | book_recommender.recommender | Recomendador entrenado: books=3, features=6
+2026-12-06 16:45:08 | INFO | book_recommender.model_training | Modelo guardado correctamente: path=C:\Users\marta\AppData\Local\Temp\pytest-of-marta\pytest-115\test_load_model_and_recommend0\test_model.joblib
+2026-12-06 16:45:08 | INFO | book_recommender.model_training | Cargando modelo: path=C:\Users\marta\AppData\Local\Temp\pytest-of-marta\pytest-115\test_load_model_and_recommend0\test_model.joblib
+2026-12-06 16:45:08 | INFO | book_recommender.model_training | Modelo cargado correctamente.
+2026-12-06 16:45:08 | INFO | book_recommender.recommender | Recomendaciones generadas: requested=1, returned=1
+2026-12-06 16:45:08 | INFO | book_recommender.pipeline | Iniciando pipeline: data_dir=C:\Users\marta\AppData\Local\Temp\pytest-of-marta\pytest-115\test_run_pipeline_executes_all0\raw, output_path=C:\Users\marta\AppData\Local\Temp\pytest-of-marta\pytest-115\test_run_pipeline_executes_all0\processed\books_master.csv
+2026-12-06 16:45:08 | INFO | book_recommender.pipeline | Etapa 1/7: carga de datos
+2026-12-06 16:45:08 | INFO | book_recommender.pipeline | Etapa 2/7: validación de datos
+2026-12-06 16:45:08 | WARNING | book_recommender.pipeline | Se han descartado registros inválidos: dataset=books, count=1
+2026-12-06 16:45:08 | INFO | book_recommender.pipeline | Etapa 3/7: construcción del dataset maestro
+2026-12-06 16:45:08 | INFO | book_recommender.pipeline | Etapa 4/7: guardado del dataset maestro
+2026-12-06 16:45:08 | INFO | book_recommender.pipeline | Etapa 5/7: cálculo de métricas
+2026-12-06 16:45:08 | INFO | book_recommender.pipeline | Métricas calculadas: total_books=3, average_rating=4.0000, most_rated_book=Book B
+2026-12-06 16:45:08 | INFO | book_recommender.pipeline | Etapa 6/7: entrenamiento del recomendador
+2026-12-06 16:45:08 | INFO | book_recommender.pipeline | Etapa 7/7: evaluación del recomendador
+2026-12-06 16:45:08 | INFO | book_recommender.pipeline | Evaluación (book_queries): solicitadas=20, completadas=20, fallidas=0, similitud_media=0.85, diversidad=0.4, cobertura=0.15
+2026-12-06 16:45:08 | INFO | book_recommender.pipeline | Pipeline completado correctamente: books=3, duration=0.00 segundos
+2026-12-06 16:45:08 | WARNING | book_recommender.pipeline | Se han descartado registros inválidos: dataset=books, count=1
+2026-12-06 16:45:08 | INFO | book_recommender.pipeline | Iniciando pipeline: data_dir=C:\Users\marta\AppData\Local\Temp\pytest-of-marta\pytest-115\test_run_pipeline_propagates_f0, output_path=C:\Users\marta\AppData\Local\Temp\pytest-of-marta\pytest-115\test_run_pipeline_propagates_f0\output.csv
+2026-12-06 16:45:08 | INFO | book_recommender.pipeline | Etapa 1/7: carga de datos
+2026-12-06 16:45:08 | INFO | book_recommender.recommender | Entrenando recomendador: books=6
+2026-12-06 16:45:08 | INFO | book_recommender.recommender | Recomendador entrenado: books=6, features=9
+2026-12-06 16:45:08 | INFO | book_recommender.recommender | Entrenando recomendador: books=6
+2026-12-06 16:45:08 | INFO | book_recommender.recommender | Recomendador entrenado: books=6, features=9
+2026-12-06 16:45:08 | INFO | book_recommender.recommender | Recomendaciones generadas: requested=2, returned=2
+2026-12-06 16:45:08 | INFO | book_recommender.recommender | Entrenando recomendador: books=6
+2026-12-06 16:45:08 | INFO | book_recommender.recommender | Recomendador entrenado: books=6, features=9
+2026-12-06 16:45:08 | INFO | book_recommender.recommender | Recomendaciones generadas: requested=3, returned=3
+2026-12-06 16:45:08 | INFO | book_recommender.recommender | Entrenando recomendador: books=6
+2026-12-06 16:45:08 | INFO | book_recommender.recommender | Recomendador entrenado: books=6, features=9
+2026-12-06 16:45:08 | INFO | book_recommender.recommender | Entrenando recomendador: books=6
+2026-12-06 16:45:08 | INFO | book_recommender.recommender | Recomendador entrenado: books=6, features=9
+2026-12-06 16:45:08 | INFO | book_recommender.recommender | Entrenando recomendador: books=6
+2026-12-06 16:45:08 | INFO | book_recommender.recommender | Recomendador entrenado: books=6, features=9
+2026-12-06 16:45:08 | INFO | book_recommender.recommender | Entrenando recomendador: books=6
+2026-12-06 16:45:08 | INFO | book_recommender.recommender | Recomendador entrenado: books=6, features=9
+2026-12-06 16:45:08 | INFO | book_recommender.recommender | Recomendaciones generadas: requested=4, returned=4
+2026-12-06 16:45:08 | INFO | book_recommender.recommender | Entrenando recomendador: books=6
+2026-12-06 16:45:08 | INFO | book_recommender.recommender | Recomendador entrenado: books=6, features=9
+2026-12-06 16:45:08 | INFO | book_recommender.recommender | Recomendaciones generadas: requested=4, returned=4
+2026-12-06 16:45:08 | INFO | book_recommender.recommender | Entrenando recomendador: books=6
+2026-12-06 16:45:08 | INFO | book_recommender.recommender | Recomendador entrenado: books=6, features=9
+2026-12-06 16:45:08 | INFO | book_recommender.recommender | Recomendaciones generadas: requested=3, returned=3
+2026-12-06 16:45:08 | INFO | book_recommender.recommender | Entrenando recomendador: books=2
+2026-12-06 16:45:08 | INFO | book_recommender.recommender | Recomendador entrenado: books=2, features=2
+2026-12-06 16:45:08 | INFO | book_recommender.recommender | Recomendaciones generadas: requested=2, returned=2
+2026-12-06 16:45:08 | INFO | book_recommender.tag_filter | Iniciando análisis de etiquetas: tags=3
+2026-12-06 16:45:08 | INFO | book_recommender.tag_filter | Análisis terminado: thematic=1, non_thematic=1, uncertain=1
+2026-12-06 16:45:08 | INFO | book_recommender.validator | Iniciando validación de datasets: datasets=5
+2026-12-06 16:45:08 | INFO | book_recommender.validator | Dataset validado: name=books, valid=1, invalid=0
+2026-12-06 16:45:08 | INFO | book_recommender.validator | Dataset validado: name=ratings, valid=2, invalid=0
+2026-12-06 16:45:08 | INFO | book_recommender.validator | Dataset validado: name=book_tags, valid=1, invalid=0
+2026-12-06 16:45:08 | INFO | book_recommender.validator | Dataset validado: name=tags, valid=3, invalid=0
+2026-12-06 16:45:08 | INFO | book_recommender.validator | Dataset validado: name=to_read, valid=1, invalid=0
+2026-12-06 16:45:08 | INFO | book_recommender.validator | Validación completada correctamente: datasets=5
+2026-12-06 16:45:08 | INFO | book_recommender.validator | Iniciando validación de datasets: datasets=5
+2026-12-06 16:45:08 | INFO | book_recommender.validator | Dataset validado: name=books, valid=1, invalid=0
+2026-12-06 16:45:08 | INFO | book_recommender.validator | Dataset validado: name=ratings, valid=1, invalid=1
+2026-12-06 16:45:08 | WARNING | book_recommender.validator | Se han encontrado filas inválidas: dataset=ratings, count=1
+2026-12-06 16:45:08 | INFO | book_recommender.validator | Dataset validado: name=book_tags, valid=1, invalid=0
+2026-12-06 16:45:08 | INFO | book_recommender.validator | Dataset validado: name=tags, valid=3, invalid=0
+2026-12-06 16:45:08 | INFO | book_recommender.validator | Dataset validado: name=to_read, valid=1, invalid=0
+2026-12-06 16:45:08 | INFO | book_recommender.validator | Validación completada correctamente: datasets=5
+2026-12-06 16:45:08 | INFO | book_recommender.validator | Iniciando validación de datasets: datasets=4
+2026-12-06 16:45:08 | ERROR | book_recommender.validator | Faltan datasets necesarios para validar: tags

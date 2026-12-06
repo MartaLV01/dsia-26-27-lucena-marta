@@ -45,3 +45,108 @@
 2026-12-06 13:42:07 | INFO | __main__ | Nueva búsqueda de recomendaciones: método=Combinada, cantidad=8
 2026-12-06 13:42:07 | INFO | __main__ | Enviando solicitud de recomendaciones: endpoint=combined
 2026-12-06 13:42:16 | INFO | __main__ | Recomendaciones recibidas correctamente: 8 resultados
+2026-12-06 16:37:48 | INFO | __main__ | Iniciando Book Recommender Frontend
+2026-12-06 16:37:50 | ERROR | __main__ | No se pudo conectar con la API o recuperar los datos
+Traceback (most recent call last):
+  File "C:\Users\marta\dsia-26-27-lucena-marta\.venv\Lib\site-packages\urllib3\connection.py", line 239, in _new_conn
+    sock = connection.create_connection(
+        (self._dns_host, self.port),
+    ...<2 lines>...
+        socket_options=self.socket_options,
+    )
+  File "C:\Users\marta\dsia-26-27-lucena-marta\.venv\Lib\site-packages\urllib3\util\connection.py", line 85, in create_connection
+    raise err
+  File "C:\Users\marta\dsia-26-27-lucena-marta\.venv\Lib\site-packages\urllib3\util\connection.py", line 73, in create_connection
+    sock.connect(sa)
+    ~~~~~~~~~~~~^^^^
+ConnectionRefusedError: [WinError 10061] No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\marta\dsia-26-27-lucena-marta\.venv\Lib\site-packages\urllib3\connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "C:\Users\marta\dsia-26-27-lucena-marta\.venv\Lib\site-packages\urllib3\connectionpool.py", line 499, in _make_request
+    conn.request(
+    ~~~~~~~~~~~~^
+        method,
+        ^^^^^^^
+    ...<6 lines>...
+        enforce_content_length=enforce_content_length,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\marta\dsia-26-27-lucena-marta\.venv\Lib\site-packages\urllib3\connection.py", line 567, in request
+    self.endheaders()
+    ~~~~~~~~~~~~~~~^^
+  File "C:\Program Files\Python313\Lib\http\client.py", line 1381, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python313\Lib\http\client.py", line 1141, in _send_output
+    self.send(msg)
+    ~~~~~~~~~^^^^^
+  File "C:\Program Files\Python313\Lib\http\client.py", line 1085, in send
+    self.connect()
+    ~~~~~~~~~~~~^^
+  File "C:\Users\marta\dsia-26-27-lucena-marta\.venv\Lib\site-packages\urllib3\connection.py", line 398, in connect
+    self.sock = self._new_conn()
+                ~~~~~~~~~~~~~~^^
+  File "C:\Users\marta\dsia-26-27-lucena-marta\.venv\Lib\site-packages\urllib3\connection.py", line 254, in _new_conn
+    raise NewConnectionError(
+        self, f"Failed to establish a new connection: {e}"
+    ) from e
+urllib3.exceptions.NewConnectionError: HTTPConnection(host='127.0.0.1', port=8000): Failed to establish a new connection: [WinError 10061] No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\marta\dsia-26-27-lucena-marta\.venv\Lib\site-packages\requests\adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "C:\Users\marta\dsia-26-27-lucena-marta\.venv\Lib\site-packages\urllib3\connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "C:\Users\marta\dsia-26-27-lucena-marta\.venv\Lib\site-packages\urllib3\util\retry.py", line 555, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPConnectionPool(host='127.0.0.1', port=8000): Max retries exceeded with url: /health (Caused by NewConnectionError("HTTPConnection(host='127.0.0.1', port=8000): Failed to establish a new connection: [WinError 10061] No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión"))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\marta\dsia-26-27-lucena-marta\proyecto_iii\frontend\app.py", line 174, in <module>
+    health = requests.get(f"{API_URL}/health", timeout=5)
+  File "C:\Users\marta\dsia-26-27-lucena-marta\.venv\Lib\site-packages\requests\api.py", line 87, in get
+    return request("get", url, params=params, **kwargs)
+  File "C:\Users\marta\dsia-26-27-lucena-marta\.venv\Lib\site-packages\requests\api.py", line 71, in request
+    return session.request(method=method, url=url, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\marta\dsia-26-27-lucena-marta\.venv\Lib\site-packages\requests\sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "C:\Users\marta\dsia-26-27-lucena-marta\.venv\Lib\site-packages\requests\sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "C:\Users\marta\dsia-26-27-lucena-marta\.venv\Lib\site-packages\requests\adapters.py", line 729, in send
+    raise ConnectionError(e, request=request)
+requests.exceptions.ConnectionError: HTTPConnectionPool(host='127.0.0.1', port=8000): Max retries exceeded with url: /health (Caused by NewConnectionError("HTTPConnection(host='127.0.0.1', port=8000): Failed to establish a new connection: [WinError 10061] No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión"))
+2026-12-06 16:38:31 | INFO | __main__ | Iniciando Book Recommender Frontend
+2026-12-06 16:38:31 | INFO | __main__ | Conexión con la API establecida correctamente
+2026-12-06 16:38:31 | INFO | frontend.api_client | Solicitando catálogo de libros a la API
+2026-12-06 16:38:32 | INFO | frontend.api_client | Catálogo de libros recibido: 10000 libros
+2026-12-06 16:38:32 | INFO | frontend.api_client | Solicitando etiquetas disponibles a la API
+2026-12-06 16:38:32 | INFO | frontend.api_client | Etiquetas recibidas: 218
+2026-12-06 16:38:38 | INFO | __main__ | Iniciando Book Recommender Frontend
+2026-12-06 16:38:38 | INFO | __main__ | Conexión con la API establecida correctamente
+2026-12-06 16:38:49 | INFO | __main__ | Nueva búsqueda de recomendaciones: método=Por libro, cantidad=5
+2026-12-06 16:38:49 | INFO | frontend.api_client | Enviando solicitud de recomendaciones: endpoint=book
+2026-12-06 16:38:54 | INFO | __main__ | Nueva búsqueda de recomendaciones: método=Por libro, cantidad=5
+2026-12-06 16:38:54 | INFO | frontend.api_client | Enviando solicitud de recomendaciones: endpoint=book
+2026-12-06 16:38:55 | INFO | frontend.api_client | Recomendaciones recibidas correctamente: 5 resultados
+2026-12-06 16:38:59 | INFO | frontend.api_client | Recomendaciones recibidas correctamente: 5 resultados

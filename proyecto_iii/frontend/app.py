@@ -8,6 +8,11 @@ import requests
 import streamlit as st
 
 from book_recommender.logging_config import setup_logging
+from frontend.api_client import (
+    get_books as fetch_books,
+    get_available_tags as fetch_tags,
+    get_recommendations,
+)
 
 # --------------------------------------------------
 # CONFIGURACIÓN
@@ -152,52 +157,14 @@ st.divider()
 
 @st.cache_data(show_spinner=False)
 def get_books():
-    logger.info("Solicitando catálogo de libros a la API")
-
-    response = requests.get(f"{API_URL}/books", timeout=30)
-    response.raise_for_status()
-    #return response.json()["books"]
-    books = response.json()["books"]
-
-    logger.info("Catálogo de libros recibido: %s libros", len(books))
-
-    return books
+    return fetch_books(API_URL)
 
 
 @st.cache_data(show_spinner=False)
 def get_available_tags():
-    logger.info("Solicitando etiquetas disponibles a la API")
+    return fetch_tags(API_URL)
 
-    response = requests.get(f"{API_URL}/tags", timeout=30)
-    response.raise_for_status()
-    #return response.json()["tags"]
-    tags = response.json()["tags"]
 
-    logger.info("Etiquetas recibidas: %s", len(tags))
-
-    return tags
-
-def get_recommendations(endpoint, payload):
-    logger.info(
-        "Enviando solicitud de recomendaciones: endpoint=%s",
-        endpoint,
-    )
-
-    response = requests.post(
-        f"{API_URL}/recommend/{endpoint}",
-        json=payload,
-        timeout=60,
-    )
-    response.raise_for_status()
-    #return response.json()
-    recommendations = response.json()
-
-    logger.info(
-        "Recomendaciones recibidas correctamente: %s resultados",
-        len(recommendations),
-    )
-
-    return recommendations
 
 # --------------------------------------------------
 # COMPROBAR CONEXIÓN CON LA API
@@ -459,7 +426,7 @@ if search_clicked:
         with st.spinner(
             "📚 Buscando libros para ti... Estamos preparando tus recomendaciones."
         ):
-            recommendations = get_recommendations(endpoint, payload)
+            recommendations = get_recommendations(API_URL, endpoint, payload)
 
         st.session_state["recommendations"] = recommendations
 
