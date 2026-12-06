@@ -77,10 +77,19 @@ def test_run_pipeline_executes_all_steps(
         assert output_path == model_path
         return recommender
 
+    raw_datasets = {
+        "ratings": pd.DataFrame({
+            "user_id": [1, 1],
+            "book_id": [1, 2],
+            "rating": [5, 4],
+        })
+    }
+
     monkeypatch.setattr(
         pipeline,
         "load_data",
-        lambda directory: calls.append("load") or {},
+        #lambda directory: calls.append("load") or {},
+        lambda directory: calls.append("load") or raw_datasets,
     )
     monkeypatch.setattr(
         pipeline,
@@ -104,31 +113,57 @@ def test_run_pipeline_executes_all_steps(
     )
 
     #evaluation_results = {"book_queries": {"errors": []}}
+    #evaluation_results = {
+    #    "book_queries": {
+    #        "queries_requested": 20,
+    #        "queries_succeeded": 20,
+    #        "queries_failed": 0,
+    #        "average_similarity": 0.85,
+    #        "intra_list_diversity": 0.40,
+    #        "catalog_coverage": 0.15,
+    #        "errors": [],
+    #    }
+    #}
     evaluation_results = {
-        "book_queries": {
-            "queries_requested": 20,
-            "queries_succeeded": 20,
-            "queries_failed": 0,
-            "average_similarity": 0.85,
-            "intra_list_diversity": 0.40,
-            "catalog_coverage": 0.15,
-            "errors": [],
-        }
+        "general_evaluation": {
+            "book_queries": {
+                "queries_requested": 20,
+                "queries_succeeded": 20,
+                "queries_failed": 0,
+                "average_similarity": 0.85,
+                "intra_list_diversity": 0.40,
+                "catalog_coverage": 0.15,
+                "errors": [],
+            }
+        },
+        "offline_evaluation": None,
     }
     
     evaluation_path = tmp_path / "evaluation_results.json"
 
-    def fake_evaluate_recommender(
-        recommender,
-        n_queries,
-        n_recommendations,
-        random_state,
-    ):
+    #def fake_evaluate_recommender(
+    #    recommender,
+    #    n_queries,
+    #    n_recommendations,
+    #    random_state,
+    #):
+        #calls.append("evaluate")
+        #assert recommender is recommender_expected
+        #assert n_queries == 20
+        #assert n_recommendations == 5
+        #assert random_state == 42
+        #return evaluation_results
+
+    def fake_evaluate_recommender(**kwargs):
         calls.append("evaluate")
-        assert recommender is recommender_expected
-        assert n_queries == 20
-        assert n_recommendations == 5
-        assert random_state == 42
+
+        assert kwargs["recommender"] is recommender_expected
+        assert kwargs["n_queries"] == 20
+        assert kwargs["n_recommendations"] == 5
+        assert kwargs["random_state"] == 42
+        assert kwargs["ratings"] is raw_datasets["ratings"]
+        assert kwargs["n_users"] == pipeline.N_USERS
+
         return evaluation_results
 
     recommender_expected = recommender
@@ -175,7 +210,16 @@ def test_run_pipeline_logs_warning_for_invalid_records(
         def validate_all(self, datasets):
             return validation_results
 
-    monkeypatch.setattr(pipeline, "load_data", lambda directory: {})
+    #monkeypatch.setattr(pipeline, "load_data", lambda directory: {})
+    monkeypatch.setattr(
+        pipeline,
+        "load_data",
+        lambda directory: {
+            "ratings": pd.DataFrame(
+                columns=["user_id", "book_id", "rating"]
+            )
+        },
+    )
     monkeypatch.setattr(
         pipeline, "DataValidator", lambda: FakeValidator()
     )
@@ -189,8 +233,16 @@ def test_run_pipeline_logs_warning_for_invalid_records(
         pipeline, "train_and_save_model", lambda books: object(),
     )
 
+    #monkeypatch.setattr(
+    #    pipeline, "evaluate_recommender", lambda **kwargs: {},
+    #)
     monkeypatch.setattr(
-        pipeline, "evaluate_recommender", lambda **kwargs: {},
+        pipeline,
+        "evaluate_recommender",
+        lambda **kwargs: {
+            "general_evaluation": {},
+            "offline_evaluation": None,
+        },
     )
     monkeypatch.setattr(
         pipeline, "_save_evaluation_results", lambda results, path: tmp_path / "evaluation_results.json",

@@ -16,7 +16,8 @@ def test_pipeline_integration(tmp_path, monkeypatch):
     raw_dir.mkdir()
 
     output_path = tmp_path / "processed" / "books_master.csv"
-
+    model_path = tmp_path / "artifacts" / "test_book_recommender.joblib"
+    
     # 2. Crear books.csv con todas las columnas obligatorias.
     books = pd.DataFrame([
         {
@@ -72,10 +73,15 @@ def test_pipeline_integration(tmp_path, monkeypatch):
     ])
 
     # 3. Crear ratings.csv.
+    #ratings = pd.DataFrame([
+    #    {"user_id": 1, "book_id": 1, "rating": 5},
+    #    {"user_id": 2, "book_id": 1, "rating": 4},
+    #    {"user_id": 1, "book_id": 2, "rating": 3},
+    #])
     ratings = pd.DataFrame([
         {"user_id": 1, "book_id": 1, "rating": 5},
+        {"user_id": 1, "book_id": 2, "rating": 4},
         {"user_id": 2, "book_id": 1, "rating": 4},
-        {"user_id": 1, "book_id": 2, "rating": 3},
     ])
 
     # 4. Crear tags.csv.
@@ -109,10 +115,16 @@ def test_pipeline_integration(tmp_path, monkeypatch):
     monkeypatch.setattr(pipeline, "N_QUERIES", 1)
     
     # 8. Ejecutar el pipeline completo
+    #result = pipeline.run_pipeline(
+    #    data_dir=raw_dir,
+    #    output_path=output_path,
+    #)
     result = pipeline.run_pipeline(
         data_dir=raw_dir,
         output_path=output_path,
+        model_path=model_path,
     )
+
 
     # 9. Comprobar que se ha generado el CSV maestro.
     assert output_path.exists()
@@ -160,15 +172,41 @@ def test_pipeline_integration(tmp_path, monkeypatch):
     # 14. Comprobar los resultados de evaluación.
     evaluation_results = result["evaluation_results"]
 
+    #assert set(evaluation_results) == {
+    #    "book_queries",
+    #    "tag_queries",
+    #    "combined_queries",
+    #}
+
+    #for evaluation in evaluation_results.values():
+    #    assert evaluation["queries_requested"] == 1
+    #    assert evaluation["queries_succeeded"] == 1
+    #    assert evaluation["queries_failed"] == 0
+
     assert set(evaluation_results) == {
+        "general_evaluation",
+        "offline_evaluation",
+    }
+
+    general_evaluation = evaluation_results["general_evaluation"]
+
+    assert set(general_evaluation) == {
         "book_queries",
         "tag_queries",
         "combined_queries",
     }
 
-    for evaluation in evaluation_results.values():
+    for evaluation in general_evaluation.values():
         assert evaluation["queries_requested"] == 1
         assert evaluation["queries_succeeded"] == 1
         assert evaluation["queries_failed"] == 0
+
+    offline_evaluation = evaluation_results["offline_evaluation"]
+
+    assert set(offline_evaluation) == {
+        "book_queries",
+        "tag_queries",
+        "combined_queries",
+    }
 
     assert result["evaluation_path"].exists()

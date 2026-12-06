@@ -3,7 +3,7 @@ import pandas as pd
 import pytest
 
 from book_recommender.recommender import BookRecommender
-from book_recommender.evaluation import generate_evaluation_queries
+from book_recommender.evaluation import generate_evaluation_queries, generate_offline_evaluation_queries
 
 
 @pytest.fixture
@@ -155,13 +155,20 @@ def test_evaluate_recommender_returns_metrics(fitted_recommender):
         random_state=42,
     )
 
+    #assert set(results.keys()) == {
+    #    "book_queries",
+    #    "tag_queries",
+    #    "combined_queries",
+    #}
     assert set(results.keys()) == {
-        "book_queries",
-        "tag_queries",
-        "combined_queries",
+        "general_evaluation",
+        "offline_evaluation",
     }
 
-    for group in results.values():
+    assert results["offline_evaluation"] is None
+
+    #for group in results.values():
+    for group in results["general_evaluation"].values():
         assert group["queries_requested"] == 2
         assert group["queries_succeeded"] == 2
         assert group["queries_failed"] == 0
@@ -192,7 +199,8 @@ def test_evaluate_recommender_records_failures(
         random_state=42,
     )
 
-    for group in results.values():
+    #for group in results.values():
+    for group in results["general_evaluation"].values():
         assert group["queries_requested"] == 2
         assert group["queries_succeeded"] == 0
         assert group["queries_failed"] == 2
@@ -200,3 +208,132 @@ def test_evaluate_recommender_records_failures(
         assert group["intra_list_diversity"] is None
         assert group["catalog_coverage"] is None
         assert len(group["errors"]) == 2
+
+
+def test_generate_offline_evaluation_queries_returns_three_groups(
+    fitted_recommender,
+):
+
+    ratings = pd.DataFrame({
+        "user_id": [1, 1, 1, 1],
+        "book_id": [1, 2, 3, 4],
+        #"rating": [5, 4, 5, 3],
+        "rating": [5, 4, 3, 5],
+    })
+
+    queries = generate_offline_evaluation_queries(
+        fitted_recommender,
+        ratings,
+        n_users=1,
+    )
+
+    assert len(queries["book_queries"]) == 1
+    assert len(queries["tag_queries"]) == 1
+    assert len(queries["combined_queries"]) == 1
+
+
+def test_generate_offline_evaluation_queries_only_uses_positive_ratings(
+    fitted_recommender,
+):
+
+    ratings = pd.DataFrame({
+        "user_id": [1, 1, 1, 1],
+        "book_id": [1, 2, 3, 4],
+        #"rating": [5, 4, 3, 2],
+        "rating": [3, 4, 2, 5],
+    })
+
+    queries = generate_offline_evaluation_queries(
+        fitted_recommender,
+        ratings,
+        n_users=1,
+    )
+
+    #for group in queries.values():
+    #    for query in group:
+    #        assert 3 not in query["relevant_book_ids"]
+    #        assert 4 not in query["relevant_book_ids"]
+    for group in queries.values():
+        for query in group:
+            assert 1 not in query["relevant_book_ids"]
+            assert 3 not in query["relevant_book_ids"]
+
+def test_generate_offline_evaluation_queries_is_reproducible(
+    fitted_recommender,
+):
+
+    ratings = pd.DataFrame({
+        "user_id": [1, 1, 1, 1],
+        "book_id": [1, 2, 3, 4],
+        "rating": [5, 4, 5, 4],
+    })
+
+    first = generate_offline_evaluation_queries(
+        fitted_recommender, ratings, n_users=1, random_state=42
+    )
+
+    second = generate_offline_evaluation_queries(
+        fitted_recommender, ratings, n_users=1, random_state=42
+    )
+
+    assert first == second
+
+
+def test_generate_offline_evaluation_queries_respects_thematic_relevance(
+    fitted_recommender,
+):
+    ratings = pd.DataFrame({
+        "user_id": [1, 1, 1, 1],
+        "book_id": [1, 2, 3, 4],
+        "rating": [5, 4, 3, 5],
+    })
+
+    queries = generate_offline_evaluation_queries(
+        fitted_recommender,
+        ratings,
+        n_users=1,
+        random_state=42,
+    )
+
+    books = fitted_recommender.books_.set_index("book_id")
+
+    positive_book_ids = {1, 2, 4}
+
+    def get_tags(book_id):
+        return {
+            str(books.loc[book_id, column]).strip().lower()
+            for column in ["tag_1", "tag_2"]
+            if pd.notna(books.loc[book_id, column])
+        }
+
+    # Consultas por libro
+    for query in queries["book_queries"]:
+        input_book_id = query["book_ids"][0]
+        input_tags = get_tags(input_book_id)
+
+        for relevant_id in query["relevant_book_ids"]:
+            assert relevant_id in positive_book_ids
+            assert relevant_id != input_book_id
+            assert input_tags.intersection(get_tags(relevant_id))
+
+    # Consultas por etiquetas
+    for query in queries["tag_queries"]:
+        requested_tags = set(query["tags"])
+
+        for relevant_id in query["relevant_book_ids"]:
+            assert relevant_id in positive_book_ids
+            assert requested_tags.issubset(get_tags(relevant_id))
+
+    # Consultas combinadas
+    for query in queries["combined_queries"]:
+        input_book_id = query["book_ids"][0]
+        input_tags = get_tags(input_book_id)
+        requested_tags = set(query["tags"])
+
+        for relevant_id in query["relevant_book_ids"]:
+            relevant_tags = get_tags(relevant_id)
+
+            assert relevant_id in positive_book_ids
+            assert relevant_id != input_book_id
+            assert input_tags.intersection(relevant_tags)
+            assert requested_tags.issubset(relevant_tags)
