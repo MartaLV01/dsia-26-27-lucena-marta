@@ -64,3 +64,6 @@ proyecto_iii/artifacts/*
 
 # Proyecto III - log antiguo con rutas absolutas
 proyecto_iii/logs/pipeline.log
+
+# Proyecto III - versiones de mi frontend
+proyecto_iii/frontend/app_*.py
