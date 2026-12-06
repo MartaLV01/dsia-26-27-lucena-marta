@@ -3,9 +3,11 @@ Interfaz de usuario del recomendador de libros.
 Actualmente la version V4
 """
 
+import logging
 import requests
 import streamlit as st
 
+from book_recommender.logging_config import setup_logging
 
 # --------------------------------------------------
 # CONFIGURACIÓN
@@ -18,6 +20,22 @@ st.set_page_config(
     page_icon="📚",
     layout="wide",
 )
+
+# --------------------------------------------------
+# CONFIGURACIÓN DEL LOGGING
+# --------------------------------------------------
+
+# se evita que el logging se inicie muchas veces en una misma
+# sesion de la web
+if not st.session_state.get("logging_configured", False):
+    setup_logging(name="frontend")
+    st.session_state["logging_configured"] = True
+
+logger = logging.getLogger(__name__)
+
+if not st.session_state.get("frontend_started", False):
+    logger.info("Iniciando Book Recommender Frontend")
+    st.session_state["frontend_started"] = True
 
 
 # --------------------------------------------------
@@ -134,27 +152,52 @@ st.divider()
 
 @st.cache_data(show_spinner=False)
 def get_books():
+    logger.info("Solicitando catálogo de libros a la API")
+
     response = requests.get(f"{API_URL}/books", timeout=30)
     response.raise_for_status()
-    return response.json()["books"]
+    #return response.json()["books"]
+    books = response.json()["books"]
+
+    logger.info("Catálogo de libros recibido: %s libros", len(books))
+
+    return books
 
 
 @st.cache_data(show_spinner=False)
 def get_available_tags():
+    logger.info("Solicitando etiquetas disponibles a la API")
+
     response = requests.get(f"{API_URL}/tags", timeout=30)
     response.raise_for_status()
-    return response.json()["tags"]
+    #return response.json()["tags"]
+    tags = response.json()["tags"]
 
+    logger.info("Etiquetas recibidas: %s", len(tags))
+
+    return tags
 
 def get_recommendations(endpoint, payload):
+    logger.info(
+        "Enviando solicitud de recomendaciones: endpoint=%s",
+        endpoint,
+    )
+
     response = requests.post(
         f"{API_URL}/recommend/{endpoint}",
         json=payload,
         timeout=60,
     )
     response.raise_for_status()
-    return response.json()
+    #return response.json()
+    recommendations = response.json()
 
+    logger.info(
+        "Recomendaciones recibidas correctamente: %s resultados",
+        len(recommendations),
+    )
+
+    return recommendations
 
 # --------------------------------------------------
 # COMPROBAR CONEXIÓN CON LA API
@@ -165,13 +208,20 @@ try:
     health.raise_for_status()
 
     if not health.json()["model_loaded"]:
+        logger.error("La API está disponible, pero el modelo no está cargado")
         st.error("El modelo de recomendaciones no está cargado.")
         st.stop()
+
+    if not st.session_state.get("api_connected_logged", False):
+        logger.info("Conexión con la API establecida correctamente")
+        st.session_state["api_connected_logged"] = True
 
     books = get_books()
     available_tags = get_available_tags()
 
 except requests.RequestException:
+    logger.exception("No se pudo conectar con la API o recuperar los datos")
+
     st.error(
         "No se puede conectar con la API. "
         "Comprueba que FastAPI está funcionando."
@@ -369,7 +419,16 @@ if search_clicked:
     st.session_state.pop("recommendations", None)
     results_area.empty()
 
+    logger.info(
+        "Nueva búsqueda de recomendaciones: método=%s, cantidad=%s",
+        recommendation_type,
+        n_recommendations,
+    )
+
     if recommendation_type in ["Por etiquetas", "Combinada"] and not selected_tags:
+        logger.warning(
+            "Búsqueda cancelada: no se han seleccionado etiquetas"
+        )
         st.warning("Selecciona al menos una etiqueta.")
         st.stop()
 
@@ -405,12 +464,19 @@ if search_clicked:
         st.session_state["recommendations"] = recommendations
 
     except requests.HTTPError as error:
+        logger.error(
+            "Error HTTP al obtener recomendaciones: status=%s, respuesta=%s",
+            error.response.status_code,
+            error.response.text,
+        )
         st.error(
             f"Error al obtener recomendaciones: {error.response.text}"
         )
 
     except requests.RequestException as error:
-        st.error(f"Error de conexión: {error}")
+        logger.exception("Error de conexión al solicitar recomendaciones")
+
+        st.error(f"Error de conexión con la API: {error}")
 
 
 # --------------------------------------------------

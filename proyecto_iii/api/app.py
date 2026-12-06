@@ -1,16 +1,22 @@
 """
 Aplicación principal de la API de recomendaciones.
 """
-
+import logging
 import pandas as pd
 
 from contextlib import asynccontextmanager
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
+from fastapi.encoders import jsonable_encoder
+from starlette.exceptions import HTTPException as StarletteHTTPException
 
 # 404 cuando no encontramos el libro o la etiqueta
 # 422 cuando los datos incumplen las restricciones del esquema, como un book_id negativo
 
+from book_recommender.logging_config import setup_logging
 from book_recommender.model_training import load_model
+
 from api.schemas import (
     BooksResponse,
     TagsRequest,
@@ -18,6 +24,11 @@ from api.schemas import (
     CombinedRequest,
     BookRecommendation,
 )
+
+# Configuración del logging de la API
+setup_logging(name="api")
+
+logger = logging.getLogger(__name__)
 
 
 # Modelo disponible para los endpoints.
@@ -43,6 +54,9 @@ async def lifespan(app: FastAPI):
     Carga el modelo al iniciar la API.
     Gestiona el inicio y cierre de la app
     """
+
+    logger.info("Iniciando Book Recommender API")
+
     #global model 
     # mantiene el recomendador disponible para todos los endpoints
     # mejor usar app.state.model que una variable global
@@ -52,8 +66,17 @@ async def lifespan(app: FastAPI):
     # una de ellas tendria un modelo independiente
     # con global todas tendrian el mismo modelo
 
-    # Inicio: cargamos el modelo una sola vez
-    app.state.model = load_model() # carga el modelo completo
+    try:
+        # Inicio: cargamos el modelo una sola vez
+        app.state.model = load_model() # carga el modelo completo
+
+        logger.info(
+            "Modelo cargado correctamente: %s libros",
+            len(app.state.model.books_),
+        )
+    except Exception:
+        logger.exception("Error al cargar el modelo")
+        raise
 
     yield
     # yield separa el antes y el despues de la aplicacion
@@ -65,6 +88,7 @@ async def lifespan(app: FastAPI):
 
     # Cierre: liberamos la referencia al modelo
     app.state.model = None
+    logger.info("Book Recommender API detenida")
 
 # crea la aplicación y configura su documentación.
 app = FastAPI(
@@ -73,6 +97,89 @@ app = FastAPI(
     version="1.0.0",
     lifespan=lifespan,
 )
+
+# --------------------------------------------------
+# Manejadores globales de errores
+# --------------------------------------------------
+
+@app.exception_handler(StarletteHTTPException)
+async def http_exception_handler(
+    request: Request,
+    exc: StarletteHTTPException,
+):
+    """Registra los errores HTTP."""
+
+    if exc.status_code >= 500:
+        logger.error(
+            "Error HTTP %s | %s %s | %s",
+            exc.status_code,
+            request.method,
+            request.url.path,
+            exc.detail,
+        )
+    else:
+        logger.warning(
+            "Error HTTP %s | %s %s | %s",
+            exc.status_code,
+            request.method,
+            request.url.path,
+            exc.detail,
+        )
+
+    return JSONResponse(
+        status_code=exc.status_code,
+        content={"detail": exc.detail},
+        headers=exc.headers,
+    )
+
+
+@app.exception_handler(RequestValidationError)
+async def validation_exception_handler(
+    request: Request,
+    exc: RequestValidationError,
+):
+    """Registra los errores de validación de las peticiones."""
+
+    errors = [
+        {
+            "location": error["loc"],
+            "type": error["type"],
+            "message": error["msg"],
+        }
+        for error in exc.errors()
+    ]
+
+    logger.warning(
+        "Error de validación | %s %s | Errores: %s",
+        request.method,
+        request.url.path,
+        errors,
+    )
+
+    return JSONResponse(
+        status_code=422,
+        content={"detail": jsonable_encoder(exc.errors())},
+    )
+
+
+@app.exception_handler(Exception)
+async def unexpected_exception_handler(
+    request: Request,
+    exc: Exception,
+):
+    """Registra los errores inesperados del servidor."""
+
+    logger.exception(
+        "Error interno inesperado | %s %s",
+        request.method,
+        request.url.path,
+    )
+
+    return JSONResponse(
+        status_code=500,
+        content={"detail": "Internal server error"},
+    )
+
 
 def format_recommendations(recommendations: pd.DataFrame) -> list[dict]:
     """Convierte las recomendaciones al formato de respuesta de la API."""
@@ -174,6 +281,11 @@ def recommend_by_tags(request: TagsRequest):
     # accedemos al modelo cargado al iniciar la API
     model = app.state.model 
 
+    logger.info(
+        "Solicitud de recomendaciones por etiquetas: %s",
+        request.tags,
+    )
+
     # Comprobamos que todas las etiquetas existen en el vocabulario
     # model.vectorizer_.vocabulary_ --> cuyas claves son las 
     # etiquetas conocidas por el modelo
@@ -196,6 +308,7 @@ def recommend_by_tags(request: TagsRequest):
     ]
 
     if unknown_tags:
+        logger.warning("Etiquetas no encontradas: %s", unknown_tags)
         raise HTTPException(
             status_code=404,
             detail=f"No se encuentran estas etiquetas: {unknown_tags}",
@@ -207,8 +320,15 @@ def recommend_by_tags(request: TagsRequest):
         n_recommendations=request.n_recommendations,
     )
 
-    return format_recommendations(recommendations)
+    #return format_recommendations(recommendations)
+    result = format_recommendations(recommendations)
 
+    logger.info(
+        "Recomendaciones por etiquetas generadas correctamente: %s resultados",
+        len(result),
+    )
+
+    return result
 
 # definicion npoint
 # Las recomendaciones (response_model) deben cumplir el esquema de BookRecommendation
@@ -220,8 +340,14 @@ def recommend_by_book(request: BookRequest):
     # accedemos al modelo cargado al iniciar la API
     model = app.state.model 
 
+    logger.info(
+        "Solicitud de recomendaciones por libro: book_id=%s",
+        request.book_id,
+    )
+
     # Comprobamos que el libro existe en el catálogo
     if request.book_id not in model.books_["book_id"].values:
+        logger.warning("Libro no encontrado: book_id=%s", request.book_id)
         raise HTTPException(
             status_code=404, # el recurso que se está buscando no existe
             detail=f"No existe ningún libro con el identificador {request.book_id}",
@@ -235,7 +361,15 @@ def recommend_by_book(request: BookRequest):
         n_recommendations=request.n_recommendations,
     )
 
-    return format_recommendations(recommendations)
+    #return format_recommendations(recommendations)
+    result = format_recommendations(recommendations)
+
+    logger.info(
+        "Recomendaciones por libro generadas correctamente: %s resultados",
+        len(result),
+    )
+
+    return result
 
 # definicion npoint
 # Las recomendaciones (response_model) deben cumplir el esquema de BookRecommendation
@@ -246,8 +380,15 @@ def recommend_combined(request: CombinedRequest):
 
     model = app.state.model
 
+    logger.info(
+        "Solicitud de recomendaciones combinadas: book_id=%s, tags=%s",
+        request.book_id,
+        request.tags,
+    )
+
     # Comprobamos que el libro existe en el catálogo
     if request.book_id not in model.books_["book_id"].values:
+        logger.warning("Libro no encontrado: book_id=%s", request.book_id)
         raise HTTPException(
             status_code=404, # el recurso que se está buscando no existe
             detail=f"No existe ningún libro con el identificador {request.book_id}",
@@ -275,6 +416,7 @@ def recommend_combined(request: CombinedRequest):
     ]
 
     if unknown_tags:
+        logger.warning("Etiquetas no encontradas: %s", unknown_tags)
         raise HTTPException(
             status_code=404,
             detail=f"No se encuentran estas etiquetas: {unknown_tags}",
@@ -286,4 +428,12 @@ def recommend_combined(request: CombinedRequest):
         n_recommendations=request.n_recommendations,
     )
 
-    return format_recommendations(recommendations)
+    #return format_recommendations(recommendations)
+    result = format_recommendations(recommendations)
+
+    logger.info(
+        "Recomendaciones combinadas generadas correctamente: %s resultados",
+        len(result),
+    )
+
+    return result

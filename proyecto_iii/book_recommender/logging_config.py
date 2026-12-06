@@ -25,21 +25,26 @@ def setup_logging(
     log_level: str | None = None,
     #log_file: Path = DEFAULT_LOG_PATH,
     log_file: Path | None = None,
+    name: str = "pipeline", # predeterminadamente se llama pipeline
 ) -> None:
     """
     Configura el logging para consola y archivo.
 
     Args:
         log_level: nivel de logging (DEBUG, INFO, WARNING, ERROR).
-                   Si no se indica, se consulta LOG_LEVEL.
+                Si no se indica, se consulta LOG_LEVEL.
         log_file: ruta del archivo donde se guardarán los logs.
+                Si no se indica, se genera automáticamente.
+        name: nombre del componente que genera los logs
+                (pipeline, api o frontend).
     """
     if log_level is None:
         log_level = os.getenv("LOG_LEVEL", "INFO")
 
     if log_file is None:
         current_date = datetime.now().strftime("%Y-%m-%d")
-        log_file = LOG_DIR / f"pipeline_{current_date}.log"
+        #log_file = LOG_DIR / f"pipeline_{current_date}.log"
+        log_file = LOG_DIR / f"{name}_{current_date}.log"
 
     numeric_level = getattr(logging, log_level.upper(), None)
 
