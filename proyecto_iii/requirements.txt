@@ -1,0 +1,28 @@
+# Dependencias del Proyecto III.
+# Incluye las librerías necesarias para ejecutar la aplicación,
+# desarrollar y ejecutar los tests.
+# Este archivo se utiliza también para el despliegue en Render.
+
+# Dependencias del recomendador
+numpy==2.5.3
+pandas==3.0.6
+scikit-learn==1.9.1
+scipy==1.18.1
+joblib==1.6.0
+
+# Backend - FastAPI
+fastapi==0.165.0
+uvicorn[standard]==0.55.0
+pydantic==2.13.5
+
+# Frontend - Streamlit
+streamlit==1.68.0
+requests==2.34.2
+
+# Configuración
+python-dotenv==1.2.3
+
+# Testing
+pytest==9.1.1
+pytest-cov==7.1.0
+httpx==0.28.1
