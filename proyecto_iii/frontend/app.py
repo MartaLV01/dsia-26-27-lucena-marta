@@ -4,6 +4,7 @@ Actualmente la version V4
 """
 
 import logging
+import os
 import requests
 import streamlit as st
 
@@ -18,7 +19,10 @@ from frontend.api_client import (
 # CONFIGURACIÓN
 # --------------------------------------------------
 
-API_URL = "http://127.0.0.1:8000"
+API_URL = os.getenv(
+    "API_URL",
+    "http://127.0.0.1:8000",
+).rstrip("/")
 
 st.set_page_config(
     page_title="Book Recommender",
