@@ -1,0 +1,47 @@
+2026-12-06 13:16:11 | INFO | __main__ | Iniciando Book Recommender Frontend
+2026-12-06 13:16:11 | INFO | __main__ | Conexión con la API establecida correctamente
+2026-12-06 13:16:11 | INFO | __main__ | Solicitando catálogo de libros a la API
+2026-12-06 13:16:12 | INFO | __main__ | Catálogo de libros recibido: 10000 libros
+2026-12-06 13:16:12 | INFO | __main__ | Solicitando etiquetas disponibles a la API
+2026-12-06 13:16:12 | INFO | __main__ | Etiquetas recibidas: 218
+2026-12-06 13:16:42 | INFO | __main__ | Nueva búsqueda de recomendaciones: método=Por libro, cantidad=5
+2026-12-06 13:16:42 | INFO | __main__ | Enviando solicitud de recomendaciones: endpoint=book
+2026-12-06 13:16:47 | INFO | __main__ | Recomendaciones recibidas correctamente: 5 resultados
+2026-12-06 13:16:59 | INFO | __main__ | Nueva búsqueda de recomendaciones: método=Por libro, cantidad=16
+2026-12-06 13:16:59 | INFO | __main__ | Enviando solicitud de recomendaciones: endpoint=book
+2026-12-06 13:17:08 | INFO | __main__ | Recomendaciones recibidas correctamente: 16 resultados
+2026-12-06 13:17:19 | INFO | __main__ | Nueva búsqueda de recomendaciones: método=Por libro, cantidad=16
+2026-12-06 13:17:19 | INFO | __main__ | Enviando solicitud de recomendaciones: endpoint=book
+2026-12-06 13:17:28 | INFO | __main__ | Recomendaciones recibidas correctamente: 16 resultados
+2026-12-06 13:18:17 | INFO | __main__ | Nueva búsqueda de recomendaciones: método=Por etiquetas, cantidad=16
+2026-12-06 13:18:17 | WARNING | __main__ | Búsqueda cancelada: no se han seleccionado etiquetas
+2026-12-06 13:18:50 | INFO | __main__ | Nueva búsqueda de recomendaciones: método=Por etiquetas, cantidad=16
+2026-12-06 13:18:50 | INFO | __main__ | Enviando solicitud de recomendaciones: endpoint=tags
+2026-12-06 13:18:59 | INFO | __main__ | Recomendaciones recibidas correctamente: 16 resultados
+2026-12-06 13:19:28 | INFO | __main__ | Nueva búsqueda de recomendaciones: método=Combinada, cantidad=16
+2026-12-06 13:19:28 | INFO | __main__ | Enviando solicitud de recomendaciones: endpoint=combined
+2026-12-06 13:19:36 | INFO | __main__ | Recomendaciones recibidas correctamente: 16 resultados
+2026-12-06 13:19:51 | INFO | __main__ | Nueva búsqueda de recomendaciones: método=Combinada, cantidad=16
+2026-12-06 13:19:51 | WARNING | __main__ | Búsqueda cancelada: no se han seleccionado etiquetas
+2026-12-06 13:39:10 | INFO | __main__ | Iniciando Book Recommender Frontend
+2026-12-06 13:39:10 | INFO | __main__ | Conexión con la API establecida correctamente
+2026-12-06 13:39:10 | INFO | __main__ | Solicitando catálogo de libros a la API
+2026-12-06 13:39:10 | INFO | __main__ | Catálogo de libros recibido: 10000 libros
+2026-12-06 13:39:10 | INFO | __main__ | Solicitando etiquetas disponibles a la API
+2026-12-06 13:39:10 | INFO | __main__ | Etiquetas recibidas: 218
+2026-12-06 13:39:23 | INFO | __main__ | Nueva búsqueda de recomendaciones: método=Por libro, cantidad=5
+2026-12-06 13:39:23 | INFO | __main__ | Enviando solicitud de recomendaciones: endpoint=book
+2026-12-06 13:39:32 | INFO | __main__ | Recomendaciones recibidas correctamente: 5 resultados
+2026-12-06 13:39:55 | INFO | __main__ | Nueva búsqueda de recomendaciones: método=Por etiquetas, cantidad=5
+2026-12-06 13:39:55 | WARNING | __main__ | Búsqueda cancelada: no se han seleccionado etiquetas
+2026-12-06 13:40:16 | INFO | __main__ | Nueva búsqueda de recomendaciones: método=Por etiquetas, cantidad=5
+2026-12-06 13:40:16 | INFO | __main__ | Enviando solicitud de recomendaciones: endpoint=tags
+2026-12-06 13:40:24 | INFO | __main__ | Recomendaciones recibidas correctamente: 5 resultados
+2026-12-06 13:40:58 | INFO | __main__ | Nueva búsqueda de recomendaciones: método=Combinada, cantidad=5
+2026-12-06 13:40:58 | WARNING | __main__ | Búsqueda cancelada: no se han seleccionado etiquetas
+2026-12-06 13:41:23 | INFO | __main__ | Nueva búsqueda de recomendaciones: método=Combinada, cantidad=8
+2026-12-06 13:41:23 | INFO | __main__ | Enviando solicitud de recomendaciones: endpoint=combined
+2026-12-06 13:41:32 | INFO | __main__ | Recomendaciones recibidas correctamente: 8 resultados
+2026-12-06 13:42:07 | INFO | __main__ | Nueva búsqueda de recomendaciones: método=Combinada, cantidad=8
+2026-12-06 13:42:07 | INFO | __main__ | Enviando solicitud de recomendaciones: endpoint=combined
+2026-12-06 13:42:16 | INFO | __main__ | Recomendaciones recibidas correctamente: 8 resultados
