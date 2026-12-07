@@ -283,7 +283,7 @@ El frontend se comunica con el backend mediante la variable de entorno API_URL, 
 
 ### Configuración de despliegue en Render
 
-Ambos servicios utilizan `proyecto_iii/` como directorio raíz y se despliegan en la rama `proyecto3`.
+Ambos servicios utilizan `proyecto_iii/` como directorio raíz y se despliegan en la rama `main`.
 
 **API (FastAPI)**
 
@@ -302,7 +302,7 @@ Los dos servicios tienen configurado el despliegue automático después de super
 
 ### Versión publicada
 
-La primera versión estable del proyecto está etiquetada como **v1.0.1**.
+La versión estable más reciente publicada del proyecto está etiquetada como **v1.0.1**.
 
 - **Versión:** `v1.0.1`
 - **Descripción:** Actualización de la primera versión estable del Book Recommender, con mejoras en el registro de peticiones, trazabilidad mediante request_id y gestión de errores
@@ -375,6 +375,31 @@ Estos scripts no sustituyen a los tests automatizados de `tests/`.
 
 Consultar `scripts_pruebas/README.md` para obtener instrucciones de ejecución.
 
+### Smoke test de la API
+
+El proyecto incluye un script de smoke test en `scripts_pruebas/smoke_test.sh` para comprobar que la API desplegada responde correctamente.
+
+Este script realiza comprobaciones sobre los siguientes endpoints:
+
+- `GET /health`: verifica el estado de la API.
+- `GET /books`: comprueba la recuperación del catálogo de libros.
+- `GET /tags`: comprueba la recuperación de las etiquetas.
+- `POST /recommend/book`: verifica las recomendaciones por libro.
+- `POST /recommend/tags`: verifica las recomendaciones por etiquetas.
+- `POST /recommend/combined`: verifica las recomendaciones combinadas.
+
+Para ejecutarlo desde la carpeta `proyecto_iii`:
+
+```bash
+bash scripts_pruebas/smoke_test.sh
+```
+
+Por defecto, utiliza la URL pública de la API desplegada en Render. También permite especificar otra dirección mediante la variable de entorno `API_URL`.
+
+El script comprueba que los endpoints responden correctamente y que las consultas de recomendación devuelven resultados. No sustituye a los tests unitarios ni a los tests de integración.
+
+Se ha ejecutado satisfactoriamente contra la API desplegada en Render, incluyendo después del cambio de la rama de despliegue a `main`.
+
 ## Dependencias
 
 Las dependencias del proyecto están documentadas en `requirements.txt`.
@@ -392,6 +417,6 @@ El proyecto utiliza GitHub Actions para ejecutar automáticamente los tests y co
 
 Workflow: https://github.com/MartaLV01/dsia-26-27-lucena-marta/actions
 
-Evidencia de ejecución correcta: https://github.com/MartaLV01/dsia-26-27-lucena-marta/actions/runs/47729199539
+Evidencia de ejecución correcta: https://github.com/MartaLV01/dsia-26-27-lucena-marta/actions/runs/47894167245
 
 El workflow se ejecuta al subir cambios a las ramas main, proyecto1, proyecto2 y proyecto3, así como al abrir un Pull Request.
