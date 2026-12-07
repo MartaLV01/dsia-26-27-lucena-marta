@@ -1,7 +1,5 @@
 # Carpeta de apoyo / Scripts de comprobación manual
 
-Los archivos contenidos en esta carpeta son usados para ver que las files principales funcionan correctamente.
-
 Esta carpeta contiene scripts auxiliares utilizados durante el desarrollo para comprobar el funcionamiento de distintos módulos del proyecto.
 
 Estos scripts permiten realizar comprobaciones manuales y no sustituyen a los tests automatizados de la carpeta `tests/`.
@@ -18,7 +16,7 @@ Antes de ejecutarlo, es necesario generar un modelo mediante el pipeline. Por ej
 
 `python -m book_recommender.cli --model-output artifacts/book_recommender_tags_test.joblib`
 
-La ruta del modelo debe coincidir con la indicada en la variable model_path del script.
+La ruta del modelo debe coincidir con la indicada en la variable `model_path` del script.
 
 ## `inspect_tags.py`
 Permite inspeccionar las etiquetas del dataset y analizar su clasificación temática.
@@ -34,12 +32,37 @@ El script genera un informe CSV en: `data/processed/tag_report.csv`
 
 Cada vez que se ejecuta se sobreescribe el archivo.
 
+## `leer_ratings_csv.py`
+
+Permite inspeccionar y analizar el archivo `ratings.csv` del dataset Goodbooks-10k mediante Pandas.
+
+El script realiza las siguientes comprobaciones:
+- Consulta las dimensiones del dataset, sus columnas y las primeras filas
+- Muestra los tipos de datos de cada columna.
+- Analiza el número de valoraciones realizadas por usuario mediante estadísticas descriptivas.
+- Cuenta cuántos usuarios han realizado al menos 10 y 20 valoraciones.
+- Comprueba la correspondencia entre los identificadores de libros presentes en `ratings.csv` y los del catálogo `books_master.csv`.
+- Analiza la distribución de las valoraciones (de 1 a 5), tanto en frecuencias absolutas como en porcentajes.
+
+Requiere disponer de los siguientes archivos:
+- `data/raw/ratings.csv`
+- `data/processed/books_master.csv`
+
+Durante el desarrollo, este script permitió comprobar que:
+- El archivo contiene 5.976.479 valoraciones.
+- Participan 53.424 usuarios.
+- Los 10.000 libros valorados están presentes en el catálogo.
+- No existen identificadores de libros en `ratings.csv` ausentes del catálogo.
+
+Es un script de análisis exploratorio utilizado para conocer y validar los datos de valoraciones, que también sirven como referencia para la evaluación offline del recomendador.
+
 ## Ejecutarlo
 
-Desde el directorio `proyecto_ii` ejecutar:
+Desde el directorio `proyecto_iii` ejecutar:
 
 * `python -m scripts_pruebas.check_loader`
 * `python -m scripts_pruebas.check_recommender`
 * `python -m scripts_pruebas.inspect_tags`
+* `python -m scripts_pruebas.leer_ratings_csv`
 
 

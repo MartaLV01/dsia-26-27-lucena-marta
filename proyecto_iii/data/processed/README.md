@@ -10,4 +10,6 @@ A partir de los archivos originales de `data/raw/`, el proyecto podrá generar c
 
 Los archivos de esta carpeta son resultados derivados del procesamiento y no forman parte del dataset original Goodbooks-10k.
 
-**Nota:** los archivos generados se crearán al ejecutar el pipeline y no es necesario incluirlos en el repositorio. Se podrán consultar los resultados de evaluación versionados en esta carpeta.
+**Nota:** los archivos generados se crearán al ejecutar el pipeline y no es necesario incluirlos en el repositorio. Sin embargo, se han versionado los siguientes archivos:
+- Los resultados de la evaluación
+- El csv maestro (`books_master.csv`) generado en la ejecución del proyecto a partir de los csv originales de `data/raw/`.

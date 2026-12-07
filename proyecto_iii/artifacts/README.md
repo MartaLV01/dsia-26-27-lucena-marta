@@ -4,9 +4,12 @@ Esta carpeta almacena los modelos de recomendación entrenados y serializados du
 
 El modelo se guarda en formato `.joblib` para permitir su posterior carga y utilización sin necesidad de volver a entrenarlo.
 
+El artefacto generado es:
+- `book_recommender.joblib`: modelo de recomendación basado en TF-IDF y NearestNeighbors, entrenado utilizando las etiquetas temáticas de los libros.
+
 ## Generación del modelo
 
-Desde el directorio `proyecto_ii/`, ejecutar:
+Desde el directorio `proyecto_iii/`, ejecutar:
 
 ```bash
 python -m book_recommender.cli \
@@ -18,5 +21,6 @@ python -m book_recommender.cli \
 El pipeline realiza las fases de carga, validación y preparación de los datos, entrena el recomendador y guarda el modelo en esta carpeta.
 
 ## Consideraciones
-
-Los modelos serializados no se incluyen en el repositorio. Pueden generarse nuevamente ejecutando el pipeline con los datos originales disponibles en `data/raw/`.
+- Es necesario disponer previamente de los archivos originales del dataset en `data/raw/`.
+- El modelo puede generarse nuevamente ejecutando el pipeline.
+- La API utiliza el modelo serializado para generar recomendaciones sin necesidad de volver a entrenarlo en cada ejecución.
