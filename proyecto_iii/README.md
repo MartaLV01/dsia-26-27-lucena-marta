@@ -13,7 +13,7 @@ Para ello se utiliza el dataset público Goodbooks-10k, creado por Zygmunt Zają
 - **Ubicación de los archivos originales**: `data/raw`
 - **Muestra incluida en el repositorio**: en el repositorio no se ha subido ninguna muestra. Para obtener instrucciones sobre su descarga, consultar `data/raw/README.md`
 
-Para informacion mas detallada ir a los README.md de las carpetas.
+Para información más detallada ir a los README.md de las carpetas.
 
 El sistema procesa los datos originales, valida su contenido, prepara un conjunto de datos maestro (`books_master.csv`) y construye un modelo (`book_recommender.joblib`) de recomendación utilizando exclusivamente las etiquetas temáticas de los libros.
 
@@ -66,7 +66,7 @@ Se utiliza NearestNeighbors de scikit-learn con distancia coseno para localizar 
 El sistema permite realizar tres tipos de consultas:
 - **Por libro**: utiliza un identificador de los libros como referencia.
 - **Por etiquetas**: utiliza etiquetas temáticas proporcionadas como consulta.
-- **Combinada**: combina el identificador del libro y con etiquetas temáticas.
+- **Combinada**: combina el identificador del libro con etiquetas temáticas.
 
 El sistema permite seleccionar el número de recomendaciones, entre 1 y 20
 
@@ -148,7 +148,7 @@ Los resultados se almacenan en archivos JSON dentro de `data/processed/`.
 
 Los resultados muestran diferencias interesantes: las consultas por libro obtienen una similitud muy elevada, pero una diversidad menor. Las consultas por etiquetas ofrecen recomendaciones más variadas.
 
-La cobertura del 1 % también merece un análisis posterior: significa que el conjunto de recomendaciones de las consultas evaluadas recupera una parte pequeña del catálogo. La cobertura del 1 % indica que, en el conjunto de consultas evaluadas, las recomendaciones obtenidas incluyen aproximadamente el 1 % de los libros del catálogo. Este resultado está relacionado con el número limitado de consultas realizadas y con las cinco recomendaciones generadas para cada una de ellas.
+La cobertura del 1 % indica que, en el conjunto de consultas evaluadas, las recomendaciones obtenidas incluyen aproximadamente el 1 % de los libros del catálogo. Este resultado está relacionado con el número limitado de consultas realizadas y con las cinco recomendaciones generadas para cada una de ellas.
 
 ## Estructura del proyecto
 
@@ -194,8 +194,9 @@ Los directorios `raw/`, `processed/`, `artifacts/` y `logs/` contienen archivos 
 
 ## Requisitos
 
-- Python 3.12 o 3.13
-- Dependencias especificadas en `proyecto_iii/requirements.txt`
+- Python 3.12 o 3.13 (3.13 es la versión fijada en .python-version, Python 3.12 es la versión utilizada en el workflow de GitHub Actions)
+- Dependencias especificadas en `dsia/requirements.txt`
+- `proyecto_iii/requirements.txt` es el que Render ha usado para desplegar la app
 
 ## Instalación
 
@@ -227,7 +228,7 @@ Los argumentos permiten especificar:
 - `--model-output`: ruta donde se guarda el modelo entrenado.
 - `--log-level`: nivel de detalle de los registros de ejecución.
 
-Para mas informacion sobre los comandos se puede ejecutar:
+Para más información sobre los comandos se puede ejecutar:
 
 ```bash
 python -m book_recommender.cli --help
@@ -263,6 +264,56 @@ La aplicación está desplegada en Render mediante dos servicios independientes:
     https://book-recommender-api-cemb.onrender.com/
 
 El frontend se comunica con el backend mediante la variable de entorno API_URL, configurada en Render con la dirección pública de la API
+
+### Configuración de despliegue en Render
+
+Ambos servicios utilizan `proyecto_iii/` como directorio raíz y se despliegan en la rama `proyecto3`.
+
+**API (FastAPI)**
+
+- Build Command: `pip install -r requirements.txt`
+- Start Command: `python -m uvicorn api.app:app --host 0.0.0.0 --port $PORT`
+- Health Check Path: `/health`
+
+**Frontend (Streamlit)**
+
+- Build Command: `pip install -r requirements.txt`
+- Start Command: `python -m streamlit run frontend/app.py --server.address 0.0.0.0 --server.port $PORT`
+
+El frontend utiliza la variable de entorno `API_URL`, configurada con la URL pública de la API: `https://book-recommender-api-cemb.onrender.com`
+
+Los dos servicios tienen configurado el despliegue automático después de superar las comprobaciones de CI.
+
+### Versión publicada
+
+La primera versión estable del proyecto está etiquetada como **v1.0.0**.
+
+- **Versión:** `v1.0.0`
+- **Descripción:** Primera versión estable del Book Recommender.
+- **Tag en GitHub:** https://github.com/MartaLV01/dsia-26-27-lucena-marta/releases/tag/v1.0.0
+
+Para consultar el código correspondiente a esta versión, se puede acceder directamente a la etiqueta `v1.0.0` del repositorio.
+
+### Rollback (recuperación de una versión anterior)
+
+Render permite recuperar un despliegue anterior si una nueva versión introduce errores o provoca que el servicio deje de funcionar correctamente.
+
+Para realizar un rollback:
+
+1. Acceder al servicio correspondiente en el dashboard de Render.
+2. Entrar en la sección **Events** o **Deploys** para consultar el historial de despliegues.
+3. Localizar el último despliegue que funcionaba correctamente.
+4. Seleccionar la opción **Rollback** asociada a ese despliegue.
+5. Confirmar la operación y esperar a que Render complete la recuperación.
+6. Verificar que el servicio recuperado funciona correctamente:
+   - **API:** comprobar el endpoint `/health` y ejecutar `./scripts_pruebas/smoke_test.sh` desde `proyecto_iii/`.
+   - **Frontend:** acceder a la URL pública de Streamlit y comprobar que carga y permite realizar recomendaciones.
+
+Si ambos servicios se han visto afectados, realizar las comprobaciones correspondientes en los dos.
+
+En este proyecto, el rollback permitiría recuperar una versión anterior de la API o del frontend sin necesidad de modificar manualmente el código fuente.
+
+**Nota:** El procedimiento de rollback queda documentado como mecanismo de recuperación. No se ha ejecutado una reversión real del servicio durante el desarrollo, ya que el despliegue actual funciona correctamente.
 
 ## Tests
 
