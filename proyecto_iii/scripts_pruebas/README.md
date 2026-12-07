@@ -56,7 +56,18 @@ Durante el desarrollo, este script permitió comprobar que:
 
 Es un script de análisis exploratorio utilizado para conocer y validar los datos de valoraciones, que también sirven como referencia para la evaluación offline del recomendador.
 
-## Ejecutarlo
+## `smoke_test.sh`
+Este script se usa para comprobar que que la API desplegada en Render funciona correctamente. Para ello comprobamos los seis npoints de la aplicacion.
+- GET /health: verifica que la API está activa y responde.
+- GET /books: comprueba el acceso al catálogo de libros.
+- GET /tags: comprueba el acceso a las etiquetas temáticas.
+- POST /recommend/book: comprueba las recomendaciones a partir de un libro.
+- POST /recommend/tags: comprueba las recomendaciones a partir de etiquetas.
+- POST /recommend/combined: comprueba las recomendaciones combinando un libro y etiquetas.
+
+Si alguna petición falla o no se reciben recomendaciones, el script informa del error.
+
+## Ejecución de los scripts
 
 Desde el directorio `proyecto_iii` ejecutar:
 
@@ -64,5 +75,6 @@ Desde el directorio `proyecto_iii` ejecutar:
 * `python -m scripts_pruebas.check_recommender`
 * `python -m scripts_pruebas.inspect_tags`
 * `python -m scripts_pruebas.leer_ratings_csv`
+* `./scripts_pruebas/smoke_test.sh`
 
-
+El último script realiza las comprobaciones sobre la API desplegada en Render.

@@ -46,6 +46,7 @@ proyecto_ii/artifacts/*
 !proyecto_ii/artifacts/README.md
 
 # Log antiguo con rutas absolutas
+proyecto_iii/logs/*.log
 proyecto_ii/logs/pipeline.log
 
 
