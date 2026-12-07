@@ -8,6 +8,8 @@ import os
 import requests
 import streamlit as st
 
+from dotenv import load_dotenv
+
 from book_recommender.logging_config import setup_logging
 from frontend.api_client import (
     get_books as fetch_books,
@@ -18,6 +20,7 @@ from frontend.api_client import (
 # --------------------------------------------------
 # CONFIGURACIÓN
 # --------------------------------------------------
+load_dotenv()
 
 API_URL = os.getenv(
     "API_URL",

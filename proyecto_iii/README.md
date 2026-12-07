@@ -244,7 +244,7 @@ Para poder correr la aplicación en local (en tu ordenador), desde la carpeta `p
 ```bash
 python -m uvicorn api.app:app --reload
 ```
-La API estará disponible en http://127.0.0.1:8000
+La API estará disponible en http://127.0.0.1:8000 de manera predeterminada.
 
 También se puede consultar su documentación interactiva en http://127.0.0.1:8000/docs
 
@@ -255,6 +255,22 @@ En una segunda terminal, con la API en funcionamiento:
 python -m streamlit run frontend/app.py
 ```
 Streamlit mostrará la dirección local desde la que se puede acceder a la aplicación
+
+### Usar otro puerto
+
+Siguiendo el ejemplo de `.env.example`, se debe crear la variable de entorno (`API_URL`) en el archivo `.env`, debe coincidir con el puerto elegido para la API.
+
+En caso de la API, es necesario ejecutar:
+```bash
+python -m uvicorn api.app:app --host 127.0.0.1 --port 8001 --reload
+```
+Donde `--port` indica el puerto en el que se quiere ejecutar. En este ejemplo el 8001.
+
+A continuacion se ejecuta el frontend de manera normal:
+```bash
+python -m streamlit run frontend/app.py
+```
+
 
 ## Despliegue
 La aplicación está desplegada en Render mediante dos servicios independientes:
