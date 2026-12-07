@@ -194,8 +194,15 @@ except requests.RequestException:
     logger.exception("No se pudo conectar con la API o recuperar los datos")
 
     st.error(
-        "No se puede conectar con la API. "
-        "Comprueba que FastAPI está funcionando."
+        "No se puede conectar con la API."
+    )
+
+    st.info(
+        "Si la aplicación lleva un tiempo sin utilizarse, "
+        "la API podría estar iniciándose. Espera unos minutos "
+        "y vuelve a recargar la página. "
+        "Si el problema continúa, comprueba que la API "
+        "esté funcionando correctamente."
     )
     st.stop()
 
@@ -495,7 +502,7 @@ if "recommendations" in st.session_state:
                     
                 with col2:
 
-                    st.markdown(f"### {book['title']}")
+                    st.markdown(f"### {index + 1}. {book['title']}")
 
                     st.write(
                         f"**Autor:** {book.get('authors') or 'Desconocido'}"

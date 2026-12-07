@@ -195,14 +195,14 @@ Los directorios `raw/`, `processed/`, `artifacts/` y `logs/` contienen archivos 
 ## Requisitos
 
 - Python 3.12 o 3.13 (3.13 es la versión fijada en .python-version, Python 3.12 es la versión utilizada en el workflow de GitHub Actions)
-- Dependencias especificadas en `dsia/requirements.txt`
-- `proyecto_iii/requirements.txt` es el que Render ha usado para desplegar la app
+- Dependencias especificadas en `dsia-26-27-lucena-marta/requirements.txt`
+- `proyecto_iii/requirements.txt` dependencias que Render ha usado para desplegar la app
 
 ## Instalación
 
-El entorno virtual se encuentra en la raíz del repositorio (`dsia`).
+El entorno virtual se encuentra en la raíz del repositorio (`dsia-26-27-lucena-marta`).
 
-Desde Git Bash, situarse en la raíz `dsia` y activar el entorno virtual:
+Desde Git Bash, situarse en la raíz `dsia-26-27-lucena-marta` y activar el entorno virtual:
 
 ```bash
 source .venv/Scripts/activate
@@ -286,13 +286,13 @@ Los dos servicios tienen configurado el despliegue automático después de super
 
 ### Versión publicada
 
-La primera versión estable del proyecto está etiquetada como **v1.0.0**.
+La primera versión estable del proyecto está etiquetada como **v1.0.1**.
 
-- **Versión:** `v1.0.0`
-- **Descripción:** Primera versión estable del Book Recommender.
-- **Tag en GitHub:** https://github.com/MartaLV01/dsia-26-27-lucena-marta/releases/tag/v1.0.0
+- **Versión:** `v1.0.1`
+- **Descripción:** Actualización de la primera versión estable del Book Recommender, con mejoras en el registro de peticiones, trazabilidad mediante request_id y gestión de errores
+- **Tag en GitHub:** https://github.com/MartaLV01/dsia-26-27-lucena-marta/tags
 
-Para consultar el código correspondiente a esta versión, se puede acceder directamente a la etiqueta `v1.0.0` del repositorio.
+Para consultar el código correspondiente a esta versión, se puede acceder directamente a la etiqueta `v1.0.1` del repositorio.
 
 ### Rollback (recuperación de una versión anterior)
 
@@ -349,7 +349,7 @@ python -m pytest --cov=book_recommender --cov-report=term-missing --cov-fail-und
 
 El umbral mínimo exigido es del 60 %.
 
-En la última ejecución completa se obtuvieron 160 tests superados y una cobertura del 93.14 %.
+En la última ejecución completa se obtuvieron 164 tests superados y una cobertura del 93.14 %.
 
 ## Scripts de comprobación manual
 
@@ -376,6 +376,6 @@ El proyecto utiliza GitHub Actions para ejecutar automáticamente los tests y co
 
 Workflow: https://github.com/MartaLV01/dsia-26-27-lucena-marta/actions
 
-Evidencia de ejecución correcta: https://github.com/MartaLV01/dsia-26-27-lucena-marta/actions/runs/47686779440
+Evidencia de ejecución correcta: https://github.com/MartaLV01/dsia-26-27-lucena-marta/actions/runs/47729199539
 
 El workflow se ejecuta al subir cambios a las ramas main, proyecto1, proyecto2 y proyecto3, así como al abrir un Pull Request.

@@ -3,6 +3,7 @@ Tests de integración de la API de recomendaciones
 """
 
 import importlib
+import logging
 
 import pytest
 import pandas as pd
@@ -30,7 +31,10 @@ def api_client(monkeypatch):
     )
 
     # Iniciamos la aplicación y activamos su lifespan
-    with TestClient(api_module.app) as client:
+    with TestClient(
+        api_module.app,
+        raise_server_exceptions=False,
+    ) as client:
         yield client # proporciona el cliente a cada test
 
 class FakeBookRecommender:
@@ -158,3 +162,76 @@ def test_recommend_by_tags(api_client):
         assert "tags" in book
 
         assert 0 <= book["similarity"] <= 1
+
+def test_request_id_header(api_client):
+    """Comprueba que cada petición incluye un request_id en la cabecera"""
+
+    response = api_client.get("/")
+
+    assert response.status_code == 200
+    assert "X-Request-ID" in response.headers
+    assert response.headers["X-Request-ID"]
+
+
+def test_request_id_is_unique(api_client):
+    """Comprueba que cada petición recibe un identificador diferente"""
+
+    response_1 = api_client.get("/")
+    response_2 = api_client.get("/")
+
+    request_id_1 = response_1.headers["X-Request-ID"]
+    request_id_2 = response_2.headers["X-Request-ID"]
+
+    assert request_id_1 != request_id_2
+
+
+def test_request_id_in_error_responses(api_client):
+    """Comprueba que los errores HTTP y de validación incluyen el request_id"""
+
+    # Error HTTP 404
+    response_http = api_client.get("/endpoint-inexistente")
+
+    assert response_http.status_code == 404
+    assert response_http.json()["request_id"] == response_http.headers["X-Request-ID"]
+
+    # Error de validación 422
+    response_validation = api_client.post(
+        "/recommend/tags",
+        json={},
+    )
+
+    assert response_validation.status_code == 422
+    assert response_validation.json()["request_id"] == response_validation.headers["X-Request-ID"]
+
+def test_request_id_in_unexpected_error(api_client, caplog):
+    """Comprueba que los errores 500 incluyen request_id y registran la latencia"""
+
+    api_module = importlib.import_module("api.app")
+    caplog.set_level(logging.INFO, logger="api.app")
+
+    @api_module.app.get("/test-unexpected-error")
+    async def unexpected_error():
+        raise RuntimeError("Error interno de prueba")
+
+    response = api_client.get("/test-unexpected-error")
+
+    assert response.status_code == 500
+
+    request_id = response.json()["request_id"]
+
+    assert request_id
+    assert response.headers["X-Request-ID"] == request_id
+
+    # Comprobamos que el middleware registra la petición y su latencia
+    middleware_logs = [
+        record.getMessage()
+        for record in caplog.records
+        if "Petición completada" in record.getMessage()
+    ]
+
+    assert any(
+        f"request_id={request_id}" in message
+        and "status=500" in message
+        and "latency_ms=" in message
+        for message in middleware_logs
+    )

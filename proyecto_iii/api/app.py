@@ -2,6 +2,8 @@
 Aplicación principal de la API de recomendaciones.
 """
 import logging
+import time
+import uuid
 import pandas as pd
 
 from contextlib import asynccontextmanager
@@ -98,20 +100,57 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
-# --------------------------------------------------
-# Manejadores globales de errores
-# --------------------------------------------------
 
+# SEGUIMIENTO DE PETICIONES (REQUEST ID)
+@app.middleware("http")
+async def request_logging_middleware(request: Request, call_next):
+    """
+    Asigna un identificador único a cada petición
+    Registra el endpoint, el resultado y el tiempo de respuesta
+    """
+
+    request_id = str(uuid.uuid4())
+    request.state.request_id = request_id
+
+    start_time = time.perf_counter()
+    status_code = 500
+
+    try:
+        response = await call_next(request)
+        status_code = response.status_code
+        response.headers["X-Request-ID"] = request_id
+
+        return response
+    
+    finally:
+        latency_ms = (time.perf_counter() - start_time) * 1000
+
+        logger.info(
+            "Petición completada | request_id=%s | method=%s | "
+            "path=%s | status=%s | latency_ms=%.2f | model=TF-IDF+NearestNeighbors",
+            request_id,
+            request.method,
+            request.url.path,
+            status_code,
+            latency_ms,
+        )
+
+        #return response
+
+# Manejadores globales de errores
 @app.exception_handler(StarletteHTTPException)
 async def http_exception_handler(
     request: Request,
     exc: StarletteHTTPException,
 ):
-    """Registra los errores HTTP."""
+    """Registra los errores HTTP asociados a su request_id."""
+
+    request_id = request.state.request_id
 
     if exc.status_code >= 500:
         logger.error(
-            "Error HTTP %s | %s %s | %s",
+            "Error HTTP | request_id=%s | status=%s | %s %s | %s",
+            request_id,
             exc.status_code,
             request.method,
             request.url.path,
@@ -119,7 +158,8 @@ async def http_exception_handler(
         )
     else:
         logger.warning(
-            "Error HTTP %s | %s %s | %s",
+            "Error HTTP | request_id=%s | status=%s | %s %s | %s",
+            request_id,
             exc.status_code,
             request.method,
             request.url.path,
@@ -128,7 +168,10 @@ async def http_exception_handler(
 
     return JSONResponse(
         status_code=exc.status_code,
-        content={"detail": exc.detail},
+        content={
+            "detail": exc.detail,
+            "request_id": request_id,
+        },
         headers=exc.headers,
     )
 
@@ -138,7 +181,9 @@ async def validation_exception_handler(
     request: Request,
     exc: RequestValidationError,
 ):
-    """Registra los errores de validación de las peticiones."""
+    """Registra los errores de validación asociados a su request_id"""
+
+    request_id = request.state.request_id
 
     errors = [
         {
@@ -150,7 +195,8 @@ async def validation_exception_handler(
     ]
 
     logger.warning(
-        "Error de validación | %s %s | Errores: %s",
+        "Error de validación | request_id=%s | %s %s | Errores: %s",
+        request_id,
         request.method,
         request.url.path,
         errors,
@@ -158,7 +204,10 @@ async def validation_exception_handler(
 
     return JSONResponse(
         status_code=422,
-        content={"detail": jsonable_encoder(exc.errors())},
+        content={
+            "detail": jsonable_encoder(exc.errors()),
+            "request_id": request_id,
+        },
     )
 
 
@@ -167,17 +216,24 @@ async def unexpected_exception_handler(
     request: Request,
     exc: Exception,
 ):
-    """Registra los errores inesperados del servidor."""
+    """Registra los errores internos asociados a su request_id"""
+
+    request_id = request.state.request_id
 
     logger.exception(
-        "Error interno inesperado | %s %s",
+        "Error interno inesperado | request_id=%s | %s %s",
+        request_id,
         request.method,
         request.url.path,
     )
 
     return JSONResponse(
         status_code=500,
-        content={"detail": "Internal server error"},
+        content={
+            "detail": "Internal server error",
+            "request_id": request_id,
+        },
+        headers={"X-Request-ID": request_id},
     )
 
 
@@ -274,15 +330,17 @@ def get_tags():
 # definicion npoint
 # Las recomendaciones (response_model) deben cumplir el esquema de BookRecommendation
 @app.post("/recommend/tags", response_model=list[BookRecommendation])
-def recommend_by_tags(request: TagsRequest):
+def recommend_by_tags(request: TagsRequest, http_request: Request):
     # la entrada tambien se valida (TagsRequest)
     """Genera recomendaciones a partir de una o varias etiquetas"""
 
     # accedemos al modelo cargado al iniciar la API
     model = app.state.model 
+    request_id = http_request.state.request_id
 
     logger.info(
-        "Solicitud de recomendaciones por etiquetas: %s",
+        "Solicitud de recomendaciones por etiquetas | request_id=%s | tags=%s",
+        request_id,
         request.tags,
     )
 
@@ -308,7 +366,11 @@ def recommend_by_tags(request: TagsRequest):
     ]
 
     if unknown_tags:
-        logger.warning("Etiquetas no encontradas: %s", unknown_tags)
+        logger.warning(
+            "Etiquetas no encontradas | request_id=%s | tags=%s",
+            request_id,
+            unknown_tags,
+        )
         raise HTTPException(
             status_code=404,
             detail=f"No se encuentran estas etiquetas: {unknown_tags}",
@@ -324,7 +386,8 @@ def recommend_by_tags(request: TagsRequest):
     result = format_recommendations(recommendations)
 
     logger.info(
-        "Recomendaciones por etiquetas generadas correctamente: %s resultados",
+        "Recomendaciones por etiquetas generadas correctamente | request_id=%s | resultados=%s",
+        request_id,
         len(result),
     )
 
@@ -333,21 +396,28 @@ def recommend_by_tags(request: TagsRequest):
 # definicion npoint
 # Las recomendaciones (response_model) deben cumplir el esquema de BookRecommendation
 @app.post("/recommend/book", response_model=list[BookRecommendation])
-def recommend_by_book(request: BookRequest):
+def recommend_by_book(request: BookRequest, http_request: Request):
     # la entrada tambien se valida (BookRequest)
     """Genera recomendaciones a partir de un libro"""
 
     # accedemos al modelo cargado al iniciar la API
     model = app.state.model 
 
+    request_id = http_request.state.request_id
+
     logger.info(
-        "Solicitud de recomendaciones por libro: book_id=%s",
+        "Solicitud de recomendaciones por libro | request_id=%s | book_id=%s",
+        request_id,
         request.book_id,
     )
 
     # Comprobamos que el libro existe en el catálogo
     if request.book_id not in model.books_["book_id"].values:
-        logger.warning("Libro no encontrado: book_id=%s", request.book_id)
+        logger.warning(
+            "Libro no encontrado | request_id=%s | book_id=%s",
+            request_id,
+            request.book_id,
+        )
         raise HTTPException(
             status_code=404, # el recurso que se está buscando no existe
             detail=f"No existe ningún libro con el identificador {request.book_id}",
@@ -365,7 +435,8 @@ def recommend_by_book(request: BookRequest):
     result = format_recommendations(recommendations)
 
     logger.info(
-        "Recomendaciones por libro generadas correctamente: %s resultados",
+        "Recomendaciones por libro generadas correctamente | request_id=%s | resultados=%s",
+        request_id,
         len(result),
     )
 
@@ -374,21 +445,28 @@ def recommend_by_book(request: BookRequest):
 # definicion npoint
 # Las recomendaciones (response_model) deben cumplir el esquema de BookRecommendation
 @app.post("/recommend/combined", response_model=list[BookRecommendation])
-def recommend_combined(request: CombinedRequest):
+def recommend_combined(request: CombinedRequest, http_request: Request):
     # la entrada tambien se valida (CombinedRequest)
     """Genera recomendaciones a partir de un libro y varias etiquetas."""
 
     model = app.state.model
 
+    request_id = http_request.state.request_id
+
     logger.info(
-        "Solicitud de recomendaciones combinadas: book_id=%s, tags=%s",
+        "Solicitud de recomendaciones combinadas | request_id=%s | book_id=%s | tags=%s",
+        request_id,
         request.book_id,
         request.tags,
     )
 
     # Comprobamos que el libro existe en el catálogo
     if request.book_id not in model.books_["book_id"].values:
-        logger.warning("Libro no encontrado: book_id=%s", request.book_id)
+        logger.warning(
+            "Libro no encontrado | request_id=%s | book_id=%s",
+            request_id,
+            request.book_id,
+        )
         raise HTTPException(
             status_code=404, # el recurso que se está buscando no existe
             detail=f"No existe ningún libro con el identificador {request.book_id}",
@@ -416,7 +494,11 @@ def recommend_combined(request: CombinedRequest):
     ]
 
     if unknown_tags:
-        logger.warning("Etiquetas no encontradas: %s", unknown_tags)
+        logger.warning(
+            "Etiquetas no encontradas | request_id=%s | tags=%s",
+            request_id,
+            unknown_tags,
+        )
         raise HTTPException(
             status_code=404,
             detail=f"No se encuentran estas etiquetas: {unknown_tags}",
@@ -432,7 +514,8 @@ def recommend_combined(request: CombinedRequest):
     result = format_recommendations(recommendations)
 
     logger.info(
-        "Recomendaciones combinadas generadas correctamente: %s resultados",
+        "Recomendaciones combinadas generadas correctamente | request_id=%s | resultados=%s",
+        request_id,
         len(result),
     )
 
